@@ -158,7 +158,7 @@ For international customers: Please message me on Zalo: Quantity you want to ord
 > 
 > Em có Lương Khô BB702 - Lương khô Bộ binh BB702 - Dòng lương khô dành cho Lục quân, do Công ty 22 - Bộ Quốc Phòng sản xuất!
 > 
-> 1 hộp 700g = 10 phong, 1 thùng 6 hộp = 4,2kg, giá 560.000đ.
+> 1 hộp 700g = 10 phong, 1 thùng 6 hộp = 4,2kg, giá 530.000đ.
 > 
 > **Lương khô BB702 nó ngon như thế nào?**
 > 
