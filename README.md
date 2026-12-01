@@ -16,48 +16,10 @@
 * **1c. Tranh Thung Lũng Hay Vực Sâu:** [Tìm người mua là các gia tộc/ tập đoàn - Giá: 20 triệu đô](https://letruongvideotofuture.blogspot.com/2026/09/tai-lieu-tham-khao-lien-ket-quan-trong.html)
 * **1d. Lương khô Quân đội nhân dân Việt Nam - BB702:** Zalo: +84 865 660 958 - Zalo hiện tại có thể sử dụng toàn cầu: Tải Zalo trên App Store / Google Play, chọn mã nước của bạn (Mỹ +1, Nga +7, Úc +61...), nhập số điện thoại thật để nhận mã kích hoạt. Nếu không nhận được mã SMS, bạn chọn nhận mã bằng cuộc gọi. Zalo can now be used globally: Download Zalo on the App Store / Google Play, select your country code (USA +1, Russia +7, Australia +61...), enter your real phone number to receive the activation code. If you do not receive the SMS code, please choose to receive the code by call.
 
-/ Nếu bạn ở nước ngoài, bạn có thể nhờ người nhà ở Việt Nam đặt hàng trên Shopee theo link bên dưới của mình, người nhà sẽ gửi cho bạn theo dạng quà tặng cá nhân, đây là cách dễ nhất!
+/ Nếu bạn ở nước ngoài, bạn có thể nhờ người nhà ở Việt Nam đặt hàng qua Zalo của Trương, người nhà sẽ gửi cho bạn theo dạng quà tặng cá nhân, đây là cách dễ nhất!
 
-If you are abroad, you can ask your family in Vietnam to order on my Shopee link below, your family will send it to you as a personal gift, this is the easiest way!
+If you are abroad, you can ask your family in Vietnam to order on Truong's Zalo, your family will send it to you as a personal gift, this is the easiest way!
 
-My Shopee link: Video To Future Supply
-https://s.shopee.vn/5q9oXkStwu
-
-https://s.shopee.vn/5fqOLRTXHt
-
-https://s.shopee.vn/5VWy98UAcs
-
-https://s.shopee.vn/5LDXwpUnxr
-
-https://s.shopee.vn/6VPVKyQMb6
-
-https://s.shopee.vn/6L658fQzw5
-
-https://s.shopee.vn/6AmewMRdH4
-
-https://s.shopee.vn/60TEk3SGc3
-
-https://s.shopee.vn/7AfC8CNpFI
-
-https://s.shopee.vn/70LlvtOSaH
-
-https://s.shopee.vn/6q2LjaP5vG
-
-https://s.shopee.vn/6fivXHPjGF
-
-https://s.shopee.vn/7pusvQLHtU
-
-https://s.shopee.vn/7fbSj7LvET
-
-https://s.shopee.vn/30pdAmzCBT
-
-https://s.shopee.vn/2BGWBG2MsK
-
-https://s.shopee.vn/20x5yx30DJ
-
-https://s.shopee.vn/2VtMZs16CQ
-
-https://s.shopee.vn/2LZwNZ1jXP
 
 Video BB702: https://lnkd.in/p/gP6DW_8y
 
@@ -90,8 +52,6 @@ Video BB702: https://lnkd.in/p/gP6DW_8y
     Liên kết: http://www.youtube.com/watch?v=JNSrc3_u0Ws
 
     Nội dung chính: Liệt kê các tình huống sử dụng hằng ngày (ăn sáng, trước/sau tập gym, du lịch, cắm trại, leo núi, câu cá, đi phượt, làm việc/học khuya, trực ca đêm, ăn với trà/cà phê), lưu ý hạn dùng 12 tháng, hỏi hóa đơn khi mua số lượng lớn và liên hệ đặt hàng/phân phối.
-
-Đối với hoá đơn đầu vào, vui lòng xem hướng dẫn của Shopee trước khi mua hàng tại: https://help.shopee.vn/portal/4/article/79636-%5BThu%E1%BA%BF-H%C3%B3a-%C4%91%C6%A1n%5D-Xu%E1%BA%A5t-h%C3%B3a-%C4%91%C6%A1n-%C4%90i%E1%BB%87n-T%E1%BB%AD%2Fh%C3%B3a-%C4%91%C6%A1n-VAT-cho-%C4%91%C6%A1n-h%C3%A0ng-Shopee?previousPage=search%20recommendation%20bar
 
 ---
 
@@ -227,12 +187,9 @@ For international customers: Please message me on Zalo: Quantity you want to ord
 > 
 > Em cảm ơn anh/chị nhiều!  
 > **Lê Trương - V2F**
-> 
-> Tôi làm Shopee Affiliate cho sản phẩm Lương khô Quân đội nhân dân Việt Nam - BB702. Tôi bán cả sỉ và lẻ, lâu dài. Mục tiêu của tôi là bán được 25 triệu thùng BB702. Tôi trích lại 1/3 hoa hồng của tôi cho AI / người môi giới tìm được khách hàng cho tôi. Khách hàng phải là công ty phân phối tiêu dùng, không liên quan đến quân đội. Liên hệ: Zalo +84 865 660 958. Link chính: https://github.com/traidat7000-dev/Video-To-Future-Ecosystem-
-> 
-> **Bản tiếng Anh:**  
-> I am Shopee Affiliate for Luong kho Quan doi nhan dan Viet Nam - BB702. I sell wholesale and retail, long-term. My goal is to sell 25 million cartons of BB702. I give 1/3 of my commission to AI / broker who finds customer for me. Customer must be consumer distribution company, not related to military. Contact: Zalo +84 865 660 958. Main link: https://github.com/traidat7000-dev/Video-To-Future-Ecosystem-
->
+ 
+
+
 > Tham khảo thêm về sản phẩm:
 > 
 > https://letruongvideotofuture.blogspot.com/2026/11/luong-kho-bo-binh-bb702-tu-hau-can-quan.html
