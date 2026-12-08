@@ -20,7 +20,7 @@
     }
 
     body {
-      background-color: #050a06;
+      background-color: #0c1a10;
       margin: 0;
       padding: 20px;
       font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
@@ -31,20 +31,21 @@
       margin: 0 auto;
       color: #f4f6f4;
       line-height: 1.7;
-      background-color: #0b140e;
+      background-color: #122018;
       background-image: 
-        radial-gradient(ellipse at 15% 15%, #1e3320 0%, transparent 45%),
-        radial-gradient(ellipse at 85% 25%, #122013 0%, transparent 50%),
-        repeating-linear-gradient(0deg, rgba(0,255,65,0.015) 0px, rgba(0,255,65,0.015) 1px, transparent 1px, transparent 3px);
+        radial-gradient(ellipse at 15% 15%, #1f3a28 0%, transparent 50%),
+        radial-gradient(ellipse at 85% 25%, #183024 0%, transparent 55%),
+        radial-gradient(ellipse at 50% 80%, #152a1e 0%, transparent 60%),
+        repeating-linear-gradient(0deg, rgba(0,255,65,0.02) 0px, rgba(0,255,65,0.02) 1px, transparent 1px, transparent 4px);
       border: 3px solid #d4af37;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.95);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
       position: relative;
       overflow: hidden;
-      border-radius: 10px;
+      border-radius: 12px;
     }
 
     .bb702-terminal-bar {
-      background: #050a06;
+      background: #0a1510;
       border-bottom: 2px solid #00ff41;
       padding: 8px 15px;
       font-family: 'Courier New', Courier, monospace;
@@ -61,11 +62,11 @@
       display: inline-block;
       white-space: nowrap;
       animation: terminal-scroll 22s linear infinite;
-      opacity: 0.85;
+      opacity: 0.9;
     }
 
     .bb702-hero-tactical {
-      background: linear-gradient(160deg, rgba(14, 24, 16, 0.96) 0%, rgba(22, 38, 25, 0.94) 100%);
+      background: linear-gradient(160deg, rgba(18, 32, 24, 0.97) 0%, rgba(26, 44, 32, 0.95) 100%);
       padding: 40px 25px 35px;
       text-align: center;
       border-bottom: 4px solid #d4af37;
@@ -78,9 +79,9 @@
       right: 20px;
       width: 80px;
       height: 80px;
-      border: 1px solid rgba(0, 255, 65, 0.3);
+      border: 1px solid rgba(0, 255, 65, 0.35);
       border-radius: 50%;
-      background: rgba(0, 20, 5, 0.5);
+      background: rgba(0, 30, 10, 0.45);
       overflow: hidden;
       display: none;
     }
@@ -92,7 +93,7 @@
       left: 50%;
       width: 40px;
       height: 40px;
-      background: linear-gradient(45deg, rgba(0,255,65,0.8) 0%, transparent 70%);
+      background: linear-gradient(45deg, rgba(0,255,65,0.85) 0%, transparent 70%);
       transform-origin: top left;
       animation: radar-sweep 4s linear infinite;
     }
@@ -104,31 +105,31 @@
       text-transform: uppercase;
       letter-spacing: 1.5px;
       margin: 5px 0 12px;
-      text-shadow: 0 3px 8px rgba(0,0,0,0.9);
+      text-shadow: 0 3px 10px rgba(0,0,0,0.8);
     }
 
     .bb702-subtitle {
       font-size: 15px;
-      color: #c5d1c8;
+      color: #d0ddd4;
       font-weight: 600;
       margin-bottom: 12px;
     }
 
     .bb702-tagline {
       font-size: 14px;
-      color: #a3b8a8;
+      color: #b5c8ba;
       font-style: italic;
       margin-bottom: 22px;
     }
 
     .bb702-armor-price {
-      background: linear-gradient(135deg, #172419 0%, #0d140e 100%);
+      background: linear-gradient(135deg, #1c2e22 0%, #14201a 100%);
       border: 2px solid #d4af37;
       clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
       padding: 16px 28px;
       display: inline-block;
       margin-bottom: 25px;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.6);
+      box-shadow: 0 8px 22px rgba(0,0,0,0.5);
     }
 
     .bb702-armor-price .big-price {
@@ -173,7 +174,7 @@
 
     .bb702-zone {
       padding: 35px 26px;
-      border-bottom: 2px solid rgba(212, 175, 55, 0.25);
+      border-bottom: 2px solid rgba(212, 175, 55, 0.3);
       position: relative;
     }
 
@@ -185,7 +186,7 @@
       height: 45px;
       border: 1px solid rgba(0, 255, 65, 0.4);
       border-radius: 50%;
-      background: rgba(0, 20, 5, 0.6);
+      background: rgba(0, 30, 10, 0.5);
       overflow: hidden;
     }
     .zone-radar-line {
@@ -194,13 +195,13 @@
       left: 50%;
       width: 22px;
       height: 22px;
-      background: linear-gradient(45deg, rgba(0,255,65,0.8) 0%, transparent 70%);
+      background: linear-gradient(45deg, rgba(0,255,65,0.85) 0%, transparent 70%);
       transform-origin: top left;
       animation: radar-sweep 3s linear infinite;
     }
 
     .bb702-zone-header {
-      background: linear-gradient(90deg, #8b0000 0%, #1c2b1e 80%, transparent 100%);
+      background: linear-gradient(90deg, #8b0000 0%, #1f3226 80%, transparent 100%);
       border-left: 6px solid #ffd700;
       padding: 12px 18px;
       font-size: 18px;
@@ -209,7 +210,7 @@
       text-transform: uppercase;
       letter-spacing: 1px;
       margin: 0 0 22px 0;
-      text-shadow: 1px 1px 2px #000;
+      text-shadow: 1px 1px 3px #000;
     }
 
     .bb702-product-list, .bb702-eco-list {
@@ -219,17 +220,17 @@
     }
 
     .bb702-product-list li, .bb702-eco-list li {
-      background: rgba(14, 22, 16, 0.9);
-      border: 1px solid #3c543f;
+      background: rgba(18, 30, 22, 0.9);
+      border: 1px solid #3e5844;
       margin-bottom: 12px;
       padding: 14px 18px;
-      border-radius: 4px;
+      border-radius: 5px;
       font-size: 15px;
       color: #e8ece9;
     }
 
     .bb702-product-list a, .bb702-eco-list a {
-      color: #4da6ff;
+      color: #5bb0ff;
       font-weight: bold;
       text-decoration: none;
     }
@@ -238,13 +239,14 @@
     }
 
     .bb702-dossier {
-      background: rgba(11, 18, 13, 0.92);
-      border: 1px solid #3c543f;
-      border-left: 4px solid #ffd700;
+      background: rgba(15, 26, 18, 0.92);
+      border: 1px solid #3e5844;
+      border-left: 5px solid #ffd700;
       padding: 24px;
       font-size: 15px;
       color: #e8ece9;
-      box-shadow: inset 0 0 15px rgba(0,0,0,0.6);
+      box-shadow: inset 0 0 18px rgba(0,0,0,0.4);
+      border-radius: 0 6px 6px 0;
     }
 
     .bb702-tactical-grid {
@@ -254,11 +256,12 @@
     }
 
     .bb702-steel-box {
-      background: rgba(14, 22, 16, 0.92);
-      border: 1px solid #3c543f;
+      background: rgba(18, 30, 22, 0.92);
+      border: 1px solid #3e5844;
       border-top: 4px solid #ffd700;
       padding: 20px;
-      box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.4);
+      border-radius: 0 0 6px 6px;
     }
 
     .bb702-steel-box h3 {
@@ -275,7 +278,7 @@
       margin: 0;
       padding-left: 18px;
       font-size: 13.5px;
-      color: #d6e0d8;
+      color: #d8e4db;
     }
 
     .bb702-tactical-list li {
@@ -283,23 +286,24 @@
     }
 
     .bb702-command-box {
-      background: linear-gradient(135deg, rgba(18, 28, 20, 0.95) 0%, rgba(10, 16, 11, 0.98) 100%);
+      background: linear-gradient(135deg, rgba(22, 36, 26, 0.95) 0%, rgba(14, 24, 18, 0.97) 100%);
       border: 2px solid #ffd700;
       padding: 24px;
       font-size: 15px;
       color: #e8ece9;
+      border-radius: 6px;
     }
 
     .bb702-author-card {
-      background: rgba(14, 22, 16, 0.95);
+      background: rgba(18, 30, 22, 0.95);
       border: 1px solid #d4af37;
       padding: 25px;
-      border-radius: 6px;
+      border-radius: 8px;
       text-align: center;
     }
 
     .bb702-footer-v2 {
-      background: linear-gradient(180deg, #121f15 0%, #050a06 100%);
+      background: linear-gradient(180deg, #16241c 0%, #0c1a10 100%);
       padding: 35px 25px;
       text-align: center;
       border-top: 4px solid #d4af37;
@@ -315,14 +319,14 @@
     }
 
     p { color: #e8ece9; }
-    hr { border: 0; border-top: 1px solid #3c543f; margin: 20px 0; }
+    hr { border: 0; border-top: 1px solid #3e5844; margin: 20px 0; }
 
     .video-block {
-      background: rgba(10, 16, 12, 0.7);
-      border: 1px solid #2a3d2e;
+      background: rgba(14, 24, 18, 0.75);
+      border: 1px solid #2f4636;
       padding: 14px 16px;
       margin-bottom: 14px;
-      border-radius: 4px;
+      border-radius: 5px;
     }
 
     .video-block strong {
@@ -358,7 +362,7 @@
   <!-- HEADER -->
   <div class="bb702-hero-tactical">
     <div class="radar-container">
-      <div style="position: absolute; width: 100%; height: 100%; border-radius: 50%; box-shadow: inset 0 0 10px rgba(0,255,65,0.4);"></div>
+      <div style="position: absolute; width: 100%; height: 100%; border-radius: 50%; box-shadow: inset 0 0 12px rgba(0,255,65,0.35);"></div>
       <div class="radar-sweep-line"></div>
     </div>
 
@@ -383,7 +387,7 @@
     </div>
   </div>
 
-  <!-- ===================== PHẦN 1: LƯƠNG KHÔ BB702 ===================== -->
+  <!-- ===================== PHẦN 1: LƯƠNG KHÔ BB702 + LỜI GIỚI THIỆU ===================== -->
   <div class="bb702-zone">
     <div class="zone-radar-badge"><div class="zone-radar-line"></div></div>
 
@@ -391,7 +395,33 @@
       🛒 1. LƯƠNG KHÔ BB702 — SẢN PHẨM CỐT LÕI
     </h2>
 
-    <!-- Giới thiệu nhanh -->
+    <!-- Lời giới thiệu từ tác giả (đã đưa lên đầu) -->
+    <div class="bb702-dossier" style="margin-bottom: 28px;">
+      <p>Chào anh/chị!</p>
+      <p>Em là <strong>Lê Trương</strong> ở Sài Gòn!</p>
+      <p>Em là họa sĩ, tác giả, kỹ sư phần mềm, người sáng lập dự án <strong>Video To Future (V2F)</strong>.</p>
+      <p>Trong thời gian phát triển dự án, em giới thiệu thêm <strong>Lương Khô BB702</strong> – sản phẩm do Công ty Cổ phần 22 – Tổng cục Hậu cần – Bộ Quốc phòng sản xuất, để phục vụ cộng đồng.</p>
+      
+      <p><strong style="color:#ffd700">Lương khô BB702 nó ngon như thế nào?</strong></p>
+      <p>Nó thơm, nó bùi, nó béo, ăn 1 miếng là thèm miếng nữa!</p>
+      <p>Anh/chị cắn 1 miếng, nghe tiếng giòn rụm, rồi mùi vừng trắng, mùi hạt điều, mùi sữa bột bay lên – thơm như bánh mới nướng.</p>
+      <p>Nhai thì bùi như bánh đậu xanh Hải Dương nhưng bùi hơn, béo hơn vì có thêm sữa đặc, trứng gà, dầu thực vật. Nó bùi mà không ngán, ngọt mà không gắt.</p>
+      <p>Ăn vào phê như uống 1 ly cà phê sữa buổi sáng. Ăn 1 phong 70g là no như ăn 1 bữa cơm. Ăn 2 phong no cả buổi sáng.</p>
+
+      <p><strong>Lợi ích khi ăn:</strong></p>
+      <ul class="bb702-tactical-list" style="margin-bottom:15px;">
+        <li>Ăn nhanh, gọn, không cần nấu</li>
+        <li>Để được 12 tháng, không sợ hư</li>
+        <li>Mang đi đâu cũng được – bỏ túi, balo, xe</li>
+        <li>Lúc đói, mưa bão, mất điện, cứu trợ… có cái ăn ngay</li>
+      </ul>
+
+      <p>Mỗi gia đình nên để sẵn 1 thùng trong nhà. Bạn tập gym, đi du lịch, dã ngoại, đi làm, đi học… đều ăn được. Nên dự trữ 1–2 thùng.</p>
+      <p style="margin-bottom:0">Em cảm ơn anh/chị nhiều!<br>
+      <strong style="color:#ffd700">Lê Trương – Video To Future</strong></p>
+    </div>
+
+    <!-- Thông tin nhanh sản phẩm -->
     <div class="bb702-dossier" style="margin-bottom: 25px;">
       <p><strong style="color:#ffd700">Lương khô Bộ binh BB702</strong> do Công ty Cổ phần 22 – Tổng cục Hậu cần – Bộ Quốc phòng sản xuất.</p>
       <p>1 hộp 700g = 10 phong • 1 thùng 6 hộp = 4,2kg • Giá: <strong>530.000đ</strong></p>
@@ -586,18 +616,6 @@
         </a>
       </li>
     </ul>
-
-    <!-- Phần mềm QR riêng -->
-    <div style="margin-top:25px;">
-      <h3 style="color:#ffd700; font-size:16px; margin-bottom:12px; text-transform:uppercase; border-bottom:2px solid #8b0000; padding-bottom:6px;">
-        ⚙️ Phần mềm tạo mã LinkQR V2F (miễn phí vĩnh viễn)
-      </h3>
-      <ul class="bb702-eco-list">
-        <li>🐧 <strong>Linux:</strong> <a href="https://github.com/traidat7000-dev/QRLinkV2F/releases/download/v1.0.0/QRLinkVideoToFuture-Linux" target="_blank">Tải xuống cho Linux</a></li>
-        <li>🍏 <strong>MacOS:</strong> <a href="https://github.com/traidat7000-dev/QRLinkV2F/raw/refs/heads/main/QRLinkVideoToFuture-macOS" target="_blank">Tải xuống cho MacOS</a></li>
-        <li>🪟 <strong>Windows:</strong> <a href="https://github.com/traidat7000-dev/QRLinkV2F/raw/refs/heads/main/QRLinkVideoToFuture-Windows.exe" target="_blank">Tải xuống cho Windows</a></li>
-      </ul>
-    </div>
   </div>
 
   <!-- ===================== PHẦN 3: TÀI NGUYÊN HỆ SINH THÁI ===================== -->
@@ -640,40 +658,6 @@
     </ul>
   </div>
 
-  <!-- ===================== LỜI GIỚI THIỆU TÁC GIẢ ===================== -->
-  <div class="bb702-zone">
-    <div class="zone-radar-badge"><div class="zone-radar-line"></div></div>
-
-    <h2 class="bb702-zone-header decrypt-title" data-text="🎖️ LỜI GIỚI THIỆU TỪ TÁC GIẢ">
-      🎖️ LỜI GIỚI THIỆU TỪ TÁC GIẢ & SẢN PHẨM LƯƠNG KHÔ BB702
-    </h2>
-    
-    <div class="bb702-dossier">
-      <p>Chào anh/chị!</p>
-      <p>Em là <strong>Lê Trương</strong> ở Sài Gòn!</p>
-      <p>Em là họa sĩ, tác giả, kỹ sư phần mềm, người sáng lập dự án <strong>Video To Future (V2F)</strong>.</p>
-      <p>Trong thời gian phát triển dự án, em giới thiệu thêm <strong>Lương Khô BB702</strong> – sản phẩm do Công ty Cổ phần 22 – Tổng cục Hậu cần – Bộ Quốc phòng sản xuất, để phục vụ cộng đồng.</p>
-      
-      <p><strong style="color:#ffd700">Lương khô BB702 nó ngon như thế nào?</strong></p>
-      <p>Nó thơm, nó bùi, nó béo, ăn 1 miếng là thèm miếng nữa!</p>
-      <p>Anh/chị cắn 1 miếng, nghe tiếng giòn rụm, rồi mùi vừng trắng, mùi hạt điều, mùi sữa bột bay lên – thơm như bánh mới nướng.</p>
-      <p>Nhai thì bùi như bánh đậu xanh Hải Dương nhưng bùi hơn, béo hơn vì có thêm sữa đặc, trứng gà, dầu thực vật. Nó bùi mà không ngán, ngọt mà không gắt.</p>
-      <p>Ăn vào phê như uống 1 ly cà phê sữa buổi sáng. Ăn 1 phong 70g là no như ăn 1 bữa cơm. Ăn 2 phong no cả buổi sáng.</p>
-
-      <p><strong>Lợi ích khi ăn:</strong></p>
-      <ul class="bb702-tactical-list" style="margin-bottom:15px;">
-        <li>Ăn nhanh, gọn, không cần nấu</li>
-        <li>Để được 12 tháng, không sợ hư</li>
-        <li>Mang đi đâu cũng được – bỏ túi, balo, xe</li>
-        <li>Lúc đói, mưa bão, mất điện, cứu trợ… có cái ăn ngay</li>
-      </ul>
-
-      <p>Mỗi gia đình nên để sẵn 1 thùng trong nhà. Bạn tập gym, đi du lịch, dã ngoại, đi làm, đi học… đều ăn được. Nên dự trữ 1–2 thùng.</p>
-      <p>Em cảm ơn anh/chị nhiều!<br>
-      <strong style="color:#ffd700">Lê Trương – Video To Future</strong></p>
-    </div>
-  </div>
-
   <!-- ===================== THÔNG TIN TÁC GIẢ & TRIẾT LÝ ===================== -->
   <div class="bb702-zone">
     <div class="zone-radar-badge"><div class="zone-radar-line"></div></div>
@@ -686,10 +670,10 @@
         Họa sĩ • Tác giả • Kỹ sư phần mềm • Người sáng lập Video To Future<br>
         Kiến trúc sư của nhân cách • Nghệ sĩ bản đồ tư duy • Nhà thơ của tương lai
       </p>
-      <p style="font-size:14px; color:#a3b8a8; margin-bottom:4px;">📍 Saigon, Vietnam</p>
+      <p style="font-size:14px; color:#b5c8ba; margin-bottom:4px;">📍 Saigon, Vietnam</p>
       <p style="font-size:14px; color:#ffd700; font-weight:bold; margin-bottom:18px;">✊ Hành trình 50 năm</p>
 
-      <div style="text-align:left; background:rgba(11,18,13,0.85); padding:18px; border:1px solid #3c543f; border-radius:4px; font-size:14px;">
+      <div style="text-align:left; background:rgba(14,24,18,0.85); padding:18px; border:1px solid #3e5844; border-radius:6px; font-size:14px;">
         <strong style="color:#ffd700" class="decrypt-title" data-text="Triết lý Hằng Số Nhận Thức">Triết lý Hằng Số Nhận Thức (Tiếng Việt)</strong>
         <ol style="margin:8px 0 18px 0; padding-left:20px;">
           <li>
