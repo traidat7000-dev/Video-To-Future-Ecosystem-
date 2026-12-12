@@ -5,677 +5,669 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>VIDEO TO FUTURE — LÊ TRƯƠNG</title>
   <style>
-    @keyframes pulse-gold {
-      0% { box-shadow: 0 0 0 0 rgba(255, 193, 7, 0.7); }
-      70% { box-shadow: 0 0 0 14px rgba(255, 193, 7, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(255, 193, 7, 0); }
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Inter:wght@400;500;600;700&display=swap');
+
+    :root {
+      --bg: #050d0a;
+      --panel: rgba(10, 22, 16, 0.88);
+      --neon: #00ff88;
+      --gold: #ffd700;
+      --text: #e6f5ea;
+      --muted: #9bb8a5;
+      --border: rgba(0, 255, 136, 0.22);
     }
-    @keyframes radar-sweep {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
-    }
-    @keyframes terminal-scroll {
-      0% { transform: translateY(0); }
-      100% { transform: translateY(-50%); }
-    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      background-color: #0c1a10;
-      margin: 0;
-      padding: 20px;
-      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      background-image:
+        radial-gradient(ellipse at 15% 10%, rgba(0,70,40,0.25), transparent 50%),
+        radial-gradient(ellipse at 85% 20%, rgba(0,50,40,0.18), transparent 45%);
+      color: var(--text);
+      font-family: 'Inter', system-ui, sans-serif;
+      line-height: 1.65;
+      min-height: 100vh;
     }
 
-    .bb702-command-center {
-      max-width: 920px;
+    /* Scanline nhẹ */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(0,255,136,0.012) 3px, rgba(0,255,136,0.012) 6px);
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    .wrap {
+      max-width: 1380px;
       margin: 0 auto;
-      color: #f4f6f4;
-      line-height: 1.7;
-      background-color: #122018;
-      background-image: 
-        radial-gradient(ellipse at 15% 15%, #1f3a28 0%, transparent 50%),
-        radial-gradient(ellipse at 85% 25%, #183024 0%, transparent 55%),
-        radial-gradient(ellipse at 50% 80%, #152a1e 0%, transparent 60%),
-        repeating-linear-gradient(0deg, rgba(0,255,65,0.02) 0px, rgba(0,255,65,0.02) 1px, transparent 1px, transparent 4px);
-      border: 3px solid #d4af37;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
-      position: relative;
-      overflow: hidden;
-      border-radius: 12px;
+      padding: 14px;
     }
 
-    .bb702-terminal-bar {
-      background: #0a1510;
-      border-bottom: 2px solid #00ff41;
-      padding: 8px 15px;
-      font-family: 'Courier New', Courier, monospace;
-      font-size: 12.5px;
-      color: #00ff41;
+    /* ===== TERMINAL ===== */
+    .terminal {
+      background: rgba(0,18,12,0.95);
+      border: 1px solid var(--neon);
+      border-radius: 10px 10px 0 0;
+      padding: 9px 16px;
+      font-family: 'Orbitron', monospace;
+      font-size: 12px;
+      color: var(--neon);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      height: 28px;
-      overflow: hidden;
+      box-shadow: 0 0 18px rgba(0,255,136,0.12);
     }
 
-    .bb702-terminal-stream {
-      display: inline-block;
+    .terminal-stream {
       white-space: nowrap;
-      animation: terminal-scroll 22s linear infinite;
-      opacity: 0.9;
+      overflow: hidden;
+      animation: scroll 26s linear infinite;
+      opacity: 0.85;
+    }
+    @keyframes scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
     }
 
-    .bb702-hero-tactical {
-      background: linear-gradient(160deg, rgba(18, 32, 24, 0.97) 0%, rgba(26, 44, 32, 0.95) 100%);
-      padding: 40px 25px 35px;
+    /* ===== HERO ===== */
+    .hero {
+      background: linear-gradient(165deg, rgba(8,22,16,0.95), rgba(12,28,20,0.9));
+      border: 1px solid var(--gold);
+      border-top: none;
+      border-radius: 0 0 14px 14px;
+      padding: 36px 24px 32px;
       text-align: center;
-      border-bottom: 4px solid #d4af37;
+      margin-bottom: 20px;
       position: relative;
     }
 
-    .radar-container {
-      position: absolute;
-      top: 15px;
-      right: 20px;
-      width: 80px;
-      height: 80px;
-      border: 1px solid rgba(0, 255, 65, 0.35);
-      border-radius: 50%;
-      background: rgba(0, 30, 10, 0.45);
-      overflow: hidden;
-      display: none;
-    }
-    @media(min-width: 768px) { .radar-container { display: block; } }
-
-    .radar-sweep-line {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      width: 40px;
-      height: 40px;
-      background: linear-gradient(45deg, rgba(0,255,65,0.85) 0%, transparent 70%);
-      transform-origin: top left;
-      animation: radar-sweep 4s linear infinite;
-    }
-
-    .bb702-hero-tactical h1 {
-      font-size: 26px;
-      font-weight: 900;
-      color: #ffd700 !important;
-      text-transform: uppercase;
+    .hero h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(20px, 4.2vw, 30px);
+      font-weight: 800;
+      color: var(--gold);
       letter-spacing: 1.5px;
-      margin: 5px 0 12px;
-      text-shadow: 0 3px 10px rgba(0,0,0,0.8);
+      margin-bottom: 8px;
+      text-shadow: 0 0 18px rgba(255,215,0,0.35);
     }
 
-    .bb702-subtitle {
-      font-size: 15px;
-      color: #d0ddd4;
+    .hero .sub {
+      font-size: 14.5px;
       font-weight: 600;
-      margin-bottom: 12px;
+      color: #c5e0d0;
+      margin-bottom: 6px;
     }
 
-    .bb702-tagline {
-      font-size: 14px;
-      color: #b5c8ba;
+    .hero .tag {
+      font-size: 13.5px;
+      color: var(--muted);
       font-style: italic;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
-    .bb702-armor-price {
-      background: linear-gradient(135deg, #1c2e22 0%, #14201a 100%);
-      border: 2px solid #d4af37;
-      clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
-      padding: 16px 28px;
+    .price-box {
       display: inline-block;
-      margin-bottom: 25px;
-      box-shadow: 0 8px 22px rgba(0,0,0,0.5);
+      background: rgba(15,32,24,0.9);
+      border: 2px solid var(--gold);
+      clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+      padding: 14px 26px;
+      margin-bottom: 18px;
     }
 
-    .bb702-armor-price .big-price {
-      font-size: 18px;
-      font-weight: 900;
-      color: #ffdf4d;
-      display: block;
-      letter-spacing: 0.5px;
+    .price-box strong {
+      font-size: 15.5px;
+      color: #ffe566;
       line-height: 1.5;
     }
 
-    .bb702-btn-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 15px;
-    }
-
-    .bb702-tactical-btn {
-      padding: 14px 26px;
-      font-size: 15px;
-      font-weight: 900;
-      text-decoration: none !important;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
-      transition: transform 0.2s, filter 0.2s;
+    .btn {
       display: inline-flex;
       align-items: center;
       gap: 8px;
+      padding: 12px 24px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none !important;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+      transition: 0.2s;
     }
 
-    .btn-zalo-tactical {
-      background: linear-gradient(180deg, #0077ff 0%, #004db8 100%);
-      color: #ffffff !important;
+    .btn-zalo {
+      background: linear-gradient(180deg, #0095ff, #005fcc);
+      color: #fff !important;
+      box-shadow: 0 0 16px rgba(0,140,255,0.4);
+    }
+    .btn-zalo:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.12);
     }
 
-    .bb702-tactical-btn:hover {
-      transform: scale(1.03);
-      filter: brightness(1.15);
+    /* ===== DASHBOARD GRID ===== */
+    .dashboard {
+      display: grid;
+      gap: 16px;
     }
 
-    .bb702-zone {
-      padding: 35px 26px;
-      border-bottom: 2px solid rgba(212, 175, 55, 0.3);
-      position: relative;
+    /* Mobile: 1 cột */
+    @media (max-width: 999px) {
+      .dashboard {
+        grid-template-columns: 1fr;
+      }
     }
 
-    .zone-radar-badge {
-      position: absolute;
-      top: 25px;
-      right: 25px;
-      width: 45px;
-      height: 45px;
-      border: 1px solid rgba(0, 255, 65, 0.4);
-      border-radius: 50%;
-      background: rgba(0, 30, 10, 0.5);
+    /* Desktop: nhiều cửa sổ */
+    @media (min-width: 1000px) {
+      .dashboard {
+        grid-template-columns: 1.35fr 1fr;
+        grid-template-rows: auto auto auto;
+        align-items: start;
+      }
+
+      .panel-intro { grid-column: 1; grid-row: 1 / 3; }
+      .panel-lists { grid-column: 2; grid-row: 1; }
+      .panel-eco   { grid-column: 2; grid-row: 2; }
+      .panel-res   { grid-column: 1 / 3; grid-row: 3; }
+    }
+
+    /* ===== PANEL (cửa sổ) ===== */
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
       overflow: hidden;
-    }
-    .zone-radar-line {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      width: 22px;
-      height: 22px;
-      background: linear-gradient(45deg, rgba(0,255,65,0.85) 0%, transparent 70%);
-      transform-origin: top left;
-      animation: radar-sweep 3s linear infinite;
+      box-shadow: 0 6px 24px rgba(0,0,0,0.35);
+      backdrop-filter: blur(10px);
     }
 
-    .bb702-zone-header {
-      background: linear-gradient(90deg, #8b0000 0%, #1f3226 80%, transparent 100%);
-      border-left: 6px solid #ffd700;
-      padding: 12px 18px;
-      font-size: 18px;
-      font-weight: 900;
-      color: #ffd700;
+    .panel-header {
+      background: linear-gradient(90deg, rgba(139,0,0,0.55), transparent);
+      border-bottom: 1px solid rgba(255,215,0,0.25);
+      border-left: 4px solid var(--gold);
+      padding: 11px 16px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--gold);
       text-transform: uppercase;
       letter-spacing: 1px;
-      margin: 0 0 22px 0;
-      text-shadow: 1px 1px 3px #000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
 
-    .bb702-product-list, .bb702-eco-list {
-      list-style: none;
-      padding: 0;
-      margin: 0;
+    .panel-body {
+      padding: 16px 18px 18px;
     }
 
-    .bb702-product-list li, .bb702-eco-list li {
-      background: rgba(18, 30, 22, 0.9);
-      border: 1px solid #3e5844;
-      margin-bottom: 12px;
-      padding: 14px 18px;
-      border-radius: 5px;
-      font-size: 15px;
-      color: #e8ece9;
-    }
-
-    .bb702-product-list a, .bb702-eco-list a {
-      color: #5bb0ff;
-      font-weight: bold;
-      text-decoration: none;
-    }
-    .bb702-product-list a:hover, .bb702-eco-list a:hover {
-      text-decoration: underline;
-    }
-
-    .bb702-dossier {
-      background: rgba(15, 26, 18, 0.92);
-      border: 1px solid #3e5844;
-      border-left: 5px solid #ffd700;
-      padding: 24px;
-      font-size: 15px;
-      color: #e8ece9;
-      box-shadow: inset 0 0 18px rgba(0,0,0,0.4);
-      border-radius: 0 6px 6px 0;
-    }
-
-    .bb702-tactical-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
-      gap: 20px;
-    }
-
-    .bb702-steel-box {
-      background: rgba(18, 30, 22, 0.92);
-      border: 1px solid #3e5844;
-      border-top: 4px solid #ffd700;
-      padding: 20px;
-      box-shadow: 0 6px 18px rgba(0,0,0,0.4);
-      border-radius: 0 0 6px 6px;
-    }
-
-    .bb702-steel-box h3 {
-      color: #ffd700;
-      font-size: 16px;
-      font-weight: 900;
-      margin-top: 0;
-      padding-bottom: 10px;
-      border-bottom: 2px solid #8b0000;
-      text-transform: uppercase;
-    }
-
-    .bb702-tactical-list {
-      margin: 0;
-      padding-left: 18px;
-      font-size: 13.5px;
-      color: #d8e4db;
-    }
-
-    .bb702-tactical-list li {
-      margin-bottom: 6px;
-    }
-
-    .bb702-command-box {
-      background: linear-gradient(135deg, rgba(22, 36, 26, 0.95) 0%, rgba(14, 24, 18, 0.97) 100%);
-      border: 2px solid #ffd700;
-      padding: 24px;
-      font-size: 15px;
-      color: #e8ece9;
-      border-radius: 6px;
-    }
-
-    .bb702-author-card {
-      background: rgba(18, 30, 22, 0.95);
-      border: 1px solid #d4af37;
-      padding: 25px;
-      border-radius: 8px;
-      text-align: center;
-    }
-
-    .bb702-footer-v2 {
-      background: linear-gradient(180deg, #16241c 0%, #0c1a10 100%);
-      padding: 35px 25px;
-      text-align: center;
-      border-top: 4px solid #d4af37;
-      position: relative;
-    }
-
-    .bb702-footer-v2 h2 {
-      color: #ffd700 !important;
-      font-size: 20px;
-      font-weight: 900;
-      margin-top: 0;
-      text-transform: uppercase;
-    }
-
-    p { color: #e8ece9; }
-    hr { border: 0; border-top: 1px solid #3e5844; margin: 20px 0; }
-
-    .video-block {
-      background: rgba(14, 24, 18, 0.75);
-      border: 1px solid #2f4636;
+    /* Nội dung bên trong panel */
+    .dossier {
+      background: rgba(6,16,12,0.6);
+      border-left: 3px solid var(--gold);
+      border-radius: 0 8px 8px 0;
       padding: 14px 16px;
       margin-bottom: 14px;
-      border-radius: 5px;
+      font-size: 14px;
+    }
+    .dossier p { margin-bottom: 9px; }
+    .dossier strong { color: var(--gold); }
+
+    .video-item {
+      background: rgba(5,14,10,0.7);
+      border: 1px solid rgba(0,255,136,0.15);
+      border-radius: 8px;
+      padding: 11px 13px;
+      margin-bottom: 10px;
+      font-size: 13.5px;
+      transition: 0.2s;
+    }
+    .video-item:hover {
+      border-color: var(--neon);
+      transform: translateX(3px);
+    }
+    .video-item strong {
+      display: block;
+      color: var(--gold);
+      margin-bottom: 3px;
+      font-size: 13.5px;
+    }
+    .video-item a {
+      color: #5ec8ff;
+      text-decoration: none;
+      word-break: break-all;
+      font-size: 12.5px;
+    }
+    .video-item a:hover { text-decoration: underline; }
+    .video-item small { color: var(--muted); font-size: 12px; }
+
+    /* Danh sách 30 + 20 */
+    .list-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 700px) {
+      .list-grid { grid-template-columns: 1fr; }
     }
 
-    .video-block strong {
-      color: #ffd700;
-      display: block;
+    .list-box {
+      background: rgba(6,16,12,0.7);
+      border: 1px solid rgba(0,255,136,0.18);
+      border-top: 3px solid var(--gold);
+      border-radius: 0 0 8px 8px;
+      padding: 12px 14px;
+    }
+    .list-box h4 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 12px;
+      color: var(--gold);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .list-box ul {
+      list-style: none;
+      font-size: 12.5px;
+      color: #c4ddd0;
+    }
+    .list-box li {
+      padding: 3.5px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+    .list-box li:last-child { border-bottom: none; }
+
+    /* Link dạng nút */
+    .link-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(6,16,12,0.75);
+      border: 1px solid rgba(0,255,136,0.2);
+      border-radius: 8px;
+      padding: 11px 13px;
+      text-decoration: none !important;
+      color: var(--text);
+      font-size: 13.5px;
+      margin-bottom: 8px;
+      transition: 0.2s;
+    }
+    .link-btn:hover {
+      border-color: var(--neon);
+      background: rgba(0,35,22,0.5);
+      transform: translateX(3px);
+    }
+    .link-btn .ico { font-size: 18px; flex-shrink: 0; }
+    .link-btn strong { color: var(--gold); }
+
+    /* Resources 2 cột trên desktop */
+    .res-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 700px) {
+      .res-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Author */
+    .author-panel {
+      margin-top: 16px;
+    }
+    .author-body {
+      text-align: center;
+      padding: 20px;
+    }
+    .author-body h3 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 18px;
+      color: var(--gold);
       margin-bottom: 6px;
     }
+    .philosophy {
+      text-align: left;
+      background: rgba(5,14,10,0.7);
+      border: 1px solid rgba(0,255,136,0.18);
+      border-radius: 8px;
+      padding: 16px;
+      margin-top: 16px;
+      font-size: 13.5px;
+    }
 
-    @media (max-width: 600px) {
-      .bb702-hero-tactical h1 { font-size: 21px; }
-      .bb702-zone { padding: 25px 15px; }
-      .bb702-tactical-btn { width: 100%; justify-content: center; }
-      .bb702-tactical-grid { grid-template-columns: 1fr; }
-      .zone-radar-badge { display: none; }
+    /* Footer */
+    .footer {
+      margin-top: 18px;
+      background: linear-gradient(180deg, rgba(10,24,18,0.95), #050d0a);
+      border: 1px solid var(--gold);
+      border-radius: 12px;
+      padding: 28px 20px;
+      text-align: center;
+    }
+    .footer h2 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 16px;
+      color: var(--gold);
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+
+    /* International box */
+    .intl-box {
+      background: rgba(8,20,14,0.8);
+      border: 1.5px solid var(--gold);
+      border-radius: 10px;
+      padding: 16px;
+      margin-top: 14px;
+      font-size: 13.5px;
     }
   </style>
 </head>
 <body>
 
-<div class="bb702-command-center">
+<div class="wrap">
 
-  <!-- TERMINAL BAR -->
-  <div class="bb702-terminal-bar">
+  <!-- TERMINAL -->
+  <div class="terminal">
     <span>[SYS_SECURE_NODE: LÊ TRƯƠNG] >></span>
-    <div style="overflow: hidden; width: 65%; position: relative;">
-      <span class="bb702-terminal-stream">
+    <div style="overflow:hidden; width:58%;">
+      <span class="terminal-stream">
+        VIDEO TO FUTURE // LÊ TRƯƠNG // ZALO: 0865660958 // THUNG LÚNG HAY VỰC SÂU // HẰNG SỐ NHẬN THỨC // LƯƠNG KHÔ BB702 //&nbsp;&nbsp;&nbsp;
         VIDEO TO FUTURE // LÊ TRƯƠNG // ZALO: 0865660958 // THUNG LÚNG HAY VỰC SÂU // HẰNG SỐ NHẬN THỨC // LƯƠNG KHÔ BB702 //
       </span>
     </div>
-    <span style="color: #00ff41;">● LIVE</span>
+    <span>● LIVE</span>
   </div>
 
-  <!-- HEADER -->
-  <div class="bb702-hero-tactical">
-    <div class="radar-container">
-      <div style="position: absolute; width: 100%; height: 100%; border-radius: 50%; box-shadow: inset 0 0 12px rgba(0,255,65,0.35);"></div>
-      <div class="radar-sweep-line"></div>
-    </div>
-
+  <!-- HERO -->
+  <div class="hero">
     <h1 class="decrypt-title" data-text="VIDEO TO FUTURE — LÊ TRƯƠNG">VIDEO TO FUTURE — LÊ TRƯƠNG</h1>
-    <div class="bb702-subtitle decrypt-title" data-text="Thung Lũng Hay Vực Sâu / Valley Or Abyss — Hệ Sinh Thái Video To Future">
+    <div class="sub decrypt-title" data-text="Thung Lũng Hay Vực Sâu / Valley Or Abyss — Hệ Sinh Thái Video To Future">
       Thung Lũng Hay Vực Sâu / Valley Or Abyss — Hệ Sinh Thái Video To Future
     </div>
-    <div class="bb702-tagline">Ngắm tranh 🖼️ — Đọc sách 📚 — Dùng phần mềm 💻 — Gửi khoảnh khắc đẹp đến tương lai ⏳</div>
-    
-    <div class="bb702-armor-price">
-      <span class="big-price">
+    <div class="tag">Ngắm tranh 🖼️ — Đọc sách 📚 — Dùng phần mềm 💻 — Gửi khoảnh khắc đẹp đến tương lai ⏳</div>
+
+    <div class="price-box">
+      <strong>
         ZALO: 0865660958<br>
         Lương khô BB702 — 1 thùng 6 hộp = 530.000đ<br>
-        (Giá trọn gói đã bao gồm thuế + vận chuyển bưu điện / ship tận nơi)
-      </span>
+        (Giá trọn gói đã bao gồm thuế + vận chuyển)
+      </strong>
     </div>
 
-    <div class="bb702-btn-row">
-      <a href="https://zalo.me/g/ursxzrvwytltk390zpb4" target="_blank" class="bb702-tactical-btn btn-zalo-tactical">
+    <div>
+      <a href="https://zalo.me/g/ursxzrvwytltk390zpb4" target="_blank" class="btn btn-zalo">
         💬 NHÓM ZALO – Liên hệ ngay
       </a>
     </div>
   </div>
 
-  <!-- ===================== PHẦN 1: LƯƠNG KHÔ BB702 + LỜI GIỚI THIỆU ===================== -->
-  <div class="bb702-zone">
-    <div class="zone-radar-badge"><div class="zone-radar-line"></div></div>
+  <!-- ===== DASHBOARD NHIỀU CỬA SỔ ===== -->
+  <div class="dashboard">
 
-    <h2 class="bb702-zone-header decrypt-title" data-text="🛒 1. LƯƠNG KHÔ BB702 — SẢN PHẨM CỐT LÕI">
-      🛒 1. LƯƠNG KHÔ BB702 — SẢN PHẨM CỐT LÕI
-    </h2>
-
-    <!-- Lời giới thiệu từ tác giả (đã đưa lên đầu) -->
-    <div class="bb702-dossier" style="margin-bottom: 28px;">
-      <p>Chào anh/chị!</p>
-      <p>Em là <strong>Lê Trương</strong> ở Sài Gòn!</p>
-      <p>Em là họa sĩ, tác giả, kỹ sư phần mềm, người sáng lập dự án <strong>Video To Future (V2F)</strong>.</p>
-      <p>Trong thời gian phát triển dự án, em giới thiệu thêm <strong>Lương Khô BB702</strong> – sản phẩm do Công ty Cổ phần 22 – Tổng cục Hậu cần – Bộ Quốc phòng sản xuất, để phục vụ cộng đồng.</p>
-      
-      <p><strong style="color:#ffd700">Lương khô BB702 nó ngon như thế nào?</strong></p>
-      <p>Nó thơm, nó bùi, nó béo, ăn 1 miếng là thèm miếng nữa!</p>
-      <p>Anh/chị cắn 1 miếng, nghe tiếng giòn rụm, rồi mùi vừng trắng, mùi hạt điều, mùi sữa bột bay lên – thơm như bánh mới nướng.</p>
-      <p>Nhai thì bùi như bánh đậu xanh Hải Dương nhưng bùi hơn, béo hơn vì có thêm sữa đặc, trứng gà, dầu thực vật. Nó bùi mà không ngán, ngọt mà không gắt.</p>
-      <p>Ăn vào phê như uống 1 ly cà phê sữa buổi sáng. Ăn 1 phong 70g là no như ăn 1 bữa cơm. Ăn 2 phong no cả buổi sáng.</p>
-
-      <p><strong>Lợi ích khi ăn:</strong></p>
-      <ul class="bb702-tactical-list" style="margin-bottom:15px;">
-        <li>Ăn nhanh, gọn, không cần nấu</li>
-        <li>Để được 12 tháng, không sợ hư</li>
-        <li>Mang đi đâu cũng được – bỏ túi, balo, xe</li>
-        <li>Lúc đói, mưa bão, mất điện, cứu trợ… có cái ăn ngay</li>
-      </ul>
-
-      <p>Mỗi gia đình nên để sẵn 1 thùng trong nhà. Bạn tập gym, đi du lịch, dã ngoại, đi làm, đi học… đều ăn được. Nên dự trữ 1–2 thùng.</p>
-      <p style="margin-bottom:0">Em cảm ơn anh/chị nhiều!<br>
-      <strong style="color:#ffd700">Lê Trương – Video To Future</strong></p>
-    </div>
-
-    <!-- Thông tin nhanh sản phẩm -->
-    <div class="bb702-dossier" style="margin-bottom: 25px;">
-      <p><strong style="color:#ffd700">Lương khô Bộ binh BB702</strong> do Công ty Cổ phần 22 – Tổng cục Hậu cần – Bộ Quốc phòng sản xuất.</p>
-      <p>1 hộp 700g = 10 phong • 1 thùng 6 hộp = 4,2kg • Giá: <strong>530.000đ</strong></p>
-      <p style="margin-bottom:0"><strong>Zalo đặt hàng:</strong> <span style="color:#ffd700; font-size:18px">0865660958</span></p>
-    </div>
-
-    <!-- Video giới thiệu -->
-    <h3 style="color:#ffd700; font-size:16px; margin-bottom:12px; text-transform:uppercase; border-bottom:2px solid #8b0000; padding-bottom:6px;">
-      📹 Video giới thiệu sản phẩm
-    </h3>
-
-    <div class="video-block">
-      <strong>Đặc sản lương khô – Cứu trợ bão lụt</strong>
-      <a href="https://www.youtube.com/watch?v=jypf0Gcp_fo" target="_blank">https://www.youtube.com/watch?v=jypf0Gcp_fo</a><br>
-      <small>Chia sẻ về lương khô quân đội, ưu điểm không cần nấu nướng trong mùa bão lũ, dự trữ trong ba lô/điểm hẹn di tản.</small>
-    </div>
-
-    <div class="video-block">
-      <strong>Đặc sản lương khô – Cứu trợ động đất</strong>
-      <a href="https://www.youtube.com/watch?v=0RTlq6dcAx8" target="_blank">https://www.youtube.com/watch?v=0RTlq6dcAx8</a><br>
-      <small>Gợi ý mang theo lương khô gọn nhẹ khi đi làm/đi học và dự trữ tại nhà hoặc điểm di tản.</small>
-    </div>
-
-    <div class="video-block">
-      <strong>Đặc sản lương khô – Dự trữ cho công ty (bữa sáng hoàn hảo)</strong>
-      <a href="https://www.youtube.com/watch?v=0GkuUteoTJg" target="_blank">https://www.youtube.com/watch?v=0GkuUteoTJg</a><br>
-      <small>Gợi ý doanh nghiệp nhỏ dự trữ lương khô làm bữa sáng nhanh gọn, thông tin dinh dưỡng gói 70g.</small>
-    </div>
-
-    <div class="video-block">
-      <strong>Đặc sản lương khô – Dự trữ cả năm cho gia đình</strong>
-      <a href="https://www.youtube.com/watch?v=5bqMeuhuxiE" target="_blank">https://www.youtube.com/watch?v=5bqMeuhuxiE</a><br>
-      <small>Hướng dẫn dự trữ cho gia đình, tặng từ thiện hoặc gửi người thân ở nước ngoài.</small>
-    </div>
-
-    <div class="video-block">
-      <strong>Đặc sản lương khô – 20 ứng dụng trong cuộc sống</strong>
-      <a href="https://www.youtube.com/watch?v=JNSrc3_u0Ws" target="_blank">https://www.youtube.com/watch?v=JNSrc3_u0Ws</a><br>
-      <small>Liệt kê các tình huống sử dụng hằng ngày: ăn sáng, gym, du lịch, cắm trại, làm việc khuya…</small>
-    </div>
-
-    <!-- Tham khảo thêm -->
-    <div style="margin-top: 30px;">
-      <h3 style="color:#ffd700; font-size:16px; margin-bottom:12px; text-transform:uppercase; border-bottom:2px solid #8b0000; padding-bottom:6px;">
-        📖 Tham khảo thêm về sản phẩm & tư liệu
-      </h3>
-      <ul class="bb702-product-list">
-        <li><strong>Từ hậu cần quân đội đến đời sống:</strong> <a href="https://letruongvideotofuture.blogspot.com/2026/11/luong-kho-bo-binh-bb702-tu-hau-can-quan.html" target="_blank">Xem bài viết chi tiết</a></li>
-        <li><strong>Khoa học dinh dưỡng & năng lượng chiến lược:</strong> <a href="https://letruongvideotofuture.blogspot.com/2026/11/luong-kho-bo-binh-bb702-khoa-hoc-dinh.html" target="_blank">Xem bài viết chi tiết</a></li>
-        <li><strong>Nguồn năng lượng bền bỉ cho người hành quân & vận động:</strong> <a href="https://letruongvideotofuture.blogspot.com/2026/11/luong-kho-bo-binh-bb702-nguon-nang.html" target="_blank">Xem bài viết chi tiết</a></li>
-        <li><strong>Thực phẩm kết nối cộng đồng & cứu trợ:</strong> <a href="https://letruongvideotofuture.blogspot.com/2026/11/luong-kho-bo-binh-bb702-thuc-pham-ket.html" target="_blank">Xem bài viết chi tiết</a></li>
-        <li><strong>Từ bàn làm việc đến hành trình du lịch dã ngoại:</strong> <a href="https://letruongvideotofuture.blogspot.com/2026/11/luong-kho-bo-binh-bb702-tu-ban-lam-viec.html" target="_blank">Xem bài viết chi tiết</a></li>
-        <li><strong>Mạch sống kiên cố trong đời sống hiện đại:</strong> <a href="https://letruongvideotofuture.blogspot.com/2026/11/luong-kho-bo-binh-bb702-mach-song-kien.html" target="_blank">Xem bài viết chi tiết</a></li>
-        <li><strong>Hương vị của ký ức và sự tỉnh thức:</strong> <a href="https://letruongvideotofuture.blogspot.com/2026/11/luong-kho-bo-binh-bb702-huong-vi-cua.html" target="_blank">Xem bài viết chi tiết</a></li>
-        <li><strong>Bản lưu trữ hệ thống (Wayback Machine):</strong> <a href="https://web.archive.org/web/20261115161044/https://traidat7000-dev.github.io/Video-To-Future-Ecosystem-/" target="_blank">Truy cập bản lưu trữ</a></li>
-      </ul>
-    </div>
-
-    <!-- 30 mục đích + 20 việc cá nhân -->
-    <div class="bb702-tactical-grid" style="margin-top: 30px;">
-      <div class="bb702-steel-box">
-        <h3 class="decrypt-title" data-text="30 MỤC ĐÍCH ĐỂ GỬI LƯƠNG KHÔ">30 MỤC ĐÍCH ĐỂ GỬI LƯƠNG KHÔ</h3>
-        <ul class="bb702-tactical-list">
-          <li>Cứu trợ bão lụt / Storm relief</li>
-          <li>Cứu trợ lũ lụt miền Trung / Flood relief in Central Vietnam</li>
-          <li>Cứu trợ động đất / Earthquake relief</li>
-          <li>Cứu trợ hạn hán / Drought relief</li>
-          <li>Cứu trợ sạt lở / Landslide relief</li>
-          <li>Dự trữ quốc gia / National reserve</li>
-          <li>Dự trữ quân đội / Military reserve</li>
-          <li>Dự trữ cho bộ đội hành quân</li>
-          <li>Dự trữ cho bộ đội biên phòng</li>
-          <li>Dự trữ cho bộ đội hải đảo</li>
-          <li>Dự trữ cho nhà trường</li>
-          <li>Dự trữ cho bệnh viện</li>
-          <li>Dự trữ cho công ty</li>
-          <li>Dự trữ cho gia đình</li>
-          <li>Dự trữ cho mùa mưa bão</li>
-          <li>Dự trữ cho mất điện</li>
-          <li>Dự trữ cho chiến tranh</li>
-          <li>Tặng cho bộ đội / Gift for soldiers</li>
-          <li>Tặng cho công an / Gift for police</li>
-          <li>Tặng cho dân quân</li>
-          <li>Tặng cho người nghèo</li>
-          <li>Tặng cho người vô gia cư</li>
-          <li>Tặng cho trẻ em vùng cao</li>
-          <li>Tặng cho người già neo đơn</li>
-          <li>Gửi cho người thân ở nước ngoài</li>
-          <li>Gửi cho du học sinh</li>
-          <li>Gửi cho người đi xuất khẩu lao động</li>
-          <li>Gửi cho thủy thủ đi biển</li>
-          <li>Gửi cho phi công, tiếp viên</li>
-          <li>Gửi cho nhà chùa, nhà thờ làm từ thiện</li>
-          <li>Nguồn dự trữ tốt cho phi hành gia ngoài vũ trụ</li>
-        </ul>
+    <!-- CỬA SỔ 1: GIỚI THIỆU + VIDEO -->
+    <div class="panel panel-intro">
+      <div class="panel-header">
+        <span>🛒 1. LƯƠNG KHÔ BB702 — SẢN PHẨM CỐT LÕI</span>
       </div>
+      <div class="panel-body">
 
-      <div class="bb702-steel-box">
-        <h3 class="decrypt-title" data-text="20 VIỆC CÁ NHÂN CÓ THỂ SỬ DỤNG LƯƠNG KHÔ">20 VIỆC CÁ NHÂN CÓ THỂ SỬ DỤNG LƯƠNG KHÔ</h3>
-        <ul class="bb702-tactical-list">
-          <li>Ăn sáng nhanh trước khi đi làm</li>
-          <li>Ăn sáng nhanh trước khi đi học</li>
-          <li>Ăn trước khi tập gym</li>
-          <li>Ăn sau khi tập gym</li>
-          <li>Ăn lúc đi du lịch</li>
-          <li>Ăn lúc đi dã ngoại</li>
-          <li>Ăn lúc đi cắm trại</li>
-          <li>Ăn lúc đi leo núi</li>
-          <li>Ăn lúc đi câu cá</li>
-          <li>Ăn lúc đi phượt</li>
-          <li>Ăn lúc kẹt xe</li>
-          <li>Ăn lúc làm việc khuya</li>
-          <li>Ăn lúc học bài khuya</li>
-          <li>Ăn lúc trực ca đêm</li>
-          <li>Ăn lúc đói giữa giờ</li>
-          <li>Ăn với trà nóng</li>
-          <li>Ăn với cà phê sữa</li>
-          <li>Ăn với sữa chua</li>
-          <li>Ăn với mật ong</li>
-          <li>Để trong balo, trong xe, trong túi – lúc nào đói lấy ra ăn</li>
-        </ul>
+        <div class="dossier">
+          <p>Chào anh/chị!</p>
+          <p>Em là <strong>Lê Trương</strong> ở Sài Gòn!</p>
+          <p>Em là họa sĩ, tác giả, kỹ sư phần mềm, người sáng lập dự án <strong>Video To Future (V2F)</strong>.</p>
+          <p>Trong thời gian phát triển dự án, em giới thiệu thêm <strong>Lương Khô BB702</strong> – sản phẩm do Công ty Cổ phần 22 – Tổng cục Hậu cần – Bộ Quốc phòng sản xuất, để phục vụ cộng đồng.</p>
+          
+          <p><strong>Lương khô BB702 nó ngon như thế nào?</strong></p>
+          <p>Nó thơm, nó bùi, nó béo, ăn 1 miếng là thèm miếng nữa!</p>
+          <p>Anh/chị cắn 1 miếng, nghe tiếng giòn rụm, rồi mùi vừng trắng, mùi hạt điều, mùi sữa bột bay lên – thơm như bánh mới nướng.</p>
+          <p>Nhai thì bùi như bánh đậu xanh Hải Dương nhưng bùi hơn, béo hơn vì có thêm sữa đặc, trứng gà, dầu thực vật. Nó bùi mà không ngán, ngọt mà không gắt.</p>
+          <p>Ăn vào phê như uống 1 ly cà phê sữa buổi sáng. Ăn 1 phong 70g là no như ăn 1 bữa cơm. Ăn 2 phong no cả buổi sáng.</p>
+
+          <p><strong>Lợi ích khi ăn:</strong></p>
+          <ul style="margin:6px 0 10px 18px; color:#b8d4c4; font-size:13.5px;">
+            <li>Ăn nhanh, gọn, không cần nấu</li>
+            <li>Để được 12 tháng, không sợ hư</li>
+            <li>Mang đi đâu cũng được – bỏ túi, balo, xe</li>
+            <li>Lúc đói, mưa bão, mất điện, cứu trợ… có cái ăn ngay</li>
+          </ul>
+          <p>Mỗi gia đình nên để sẵn 1 thùng trong nhà. Bạn tập gym, đi du lịch, dã ngoại, đi làm, đi học… đều ăn được. Nên dự trữ 1–2 thùng.</p>
+          <p style="margin-bottom:0"><strong>Lê Trương – Video To Future</strong></p>
+        </div>
+
+        <div class="dossier" style="margin-bottom:16px;">
+          <p><strong>Lương khô Bộ binh BB702</strong> do Công ty Cổ phần 22 – Tổng cục Hậu cần – Bộ Quốc phòng sản xuất.</p>
+          <p>1 hộp 700g = 10 phong • 1 thùng 6 hộp = 4,2kg • Giá: <strong>530.000đ</strong></p>
+          <p style="margin-bottom:0"><strong>Zalo đặt hàng:</strong> <span style="color:#ffd700; font-size:16px;">0865660958</span></p>
+        </div>
+
+        <div style="font-family:'Orbitron',sans-serif; font-size:12px; color:var(--gold); margin-bottom:10px; letter-spacing:0.5px;">
+          📹 VIDEO GIỚI THIỆU SẢN PHẨM
+        </div>
+
+        <div class="video-item">
+          <strong>Đặc sản lương khô – Cứu trợ bão lụt</strong>
+          <a href="https://www.youtube.com/watch?v=jypf0Gcp_fo" target="_blank">youtube.com/watch?v=jypf0Gcp_fo</a><br>
+          <small>Chia sẻ về lương khô quân đội, ưu điểm không cần nấu nướng trong mùa bão lũ.</small>
+        </div>
+        <div class="video-item">
+          <strong>Đặc sản lương khô – Cứu trợ động đất</strong>
+          <a href="https://www.youtube.com/watch?v=0RTlq6dcAx8" target="_blank">youtube.com/watch?v=0RTlq6dcAx8</a><br>
+          <small>Gợi ý mang theo lương khô gọn nhẹ khi đi làm/đi học và dự trữ tại nhà.</small>
+        </div>
+        <div class="video-item">
+          <strong>Đặc sản lương khô – Dự trữ cho công ty</strong>
+          <a href="https://www.youtube.com/watch?v=0GkuUteoTJg" target="_blank">youtube.com/watch?v=0GkuUteoTJg</a><br>
+          <small>Gợi ý doanh nghiệp nhỏ dự trữ làm bữa sáng nhanh gọn.</small>
+        </div>
+        <div class="video-item">
+          <strong>Đặc sản lương khô – Dự trữ cả năm cho gia đình</strong>
+          <a href="https://www.youtube.com/watch?v=5bqMeuhuxiE" target="_blank">youtube.com/watch?v=5bqMeuhuxiE</a><br>
+          <small>Hướng dẫn dự trữ, tặng từ thiện hoặc gửi người thân ở nước ngoài.</small>
+        </div>
+        <div class="video-item">
+          <strong>Đặc sản lương khô – 20 ứng dụng trong cuộc sống</strong>
+          <a href="https://www.youtube.com/watch?v=JNSrc3_u0Ws" target="_blank">youtube.com/watch?v=JNSrc3_u0Ws</a><br>
+          <small>Các tình huống sử dụng hằng ngày: ăn sáng, gym, du lịch, cắm trại…</small>
+        </div>
+
+        <!-- Tham khảo nhanh -->
+        <div style="font-family:'Orbitron',sans-serif; font-size:12px; color:var(--gold); margin:18px 0 10px; letter-spacing:0.5px;">
+          📖 THAM KHẢO THÊM
+        </div>
+        <a class="link-btn" href="https://letruongvideotofuture.blogspot.com/2026/11/luong-kho-bo-binh-bb702-tu-hau-can-quan.html" target="_blank">
+          <span class="ico">📄</span> Từ hậu cần quân đội đến đời sống
+        </a>
+        <a class="link-btn" href="https://letruongvideotofuture.blogspot.com/2026/11/luong-kho-bo-binh-bb702-khoa-hoc-dinh.html" target="_blank">
+          <span class="ico">🔬</span> Khoa học dinh dưỡng & năng lượng chiến lược
+        </a>
+        <a class="link-btn" href="https://letruongvideotofuture.blogspot.com/2026/11/luong-kho-bo-binh-bb702-nguon-nang.html" target="_blank">
+          <span class="ico">⚡</span> Nguồn năng lượng bền bỉ cho người hành quân
+        </a>
+        <a class="link-btn" href="https://letruongvideotofuture.blogspot.com/2026/11/luong-kho-bo-binh-bb702-thuc-pham-ket.html" target="_blank">
+          <span class="ico">🤝</span> Thực phẩm kết nối cộng đồng & cứu trợ
+        </a>
+        <a class="link-btn" href="https://letruongvideotofuture.blogspot.com/2026/11/luong-kho-bo-binh-bb702-tu-ban-lam-viec.html" target="_blank">
+          <span class="ico">🏕️</span> Từ bàn làm việc đến du lịch dã ngoại
+        </a>
+        <a class="link-btn" href="https://letruongvideotofuture.blogspot.com/2026/11/luong-kho-bo-binh-bb702-mach-song-kien.html" target="_blank">
+          <span class="ico">💪</span> Mạch sống kiên cố trong đời sống hiện đại
+        </a>
+        <a class="link-btn" href="https://letruongvideotofuture.blogspot.com/2026/11/luong-kho-bo-binh-bb702-huong-vi-cua.html" target="_blank">
+          <span class="ico">✨</span> Hương vị của ký ức và sự tỉnh thức
+        </a>
+        <a class="link-btn" href="https://web.archive.org/web/20261115161044/https://traidat7000-dev.github.io/Video-To-Future-Ecosystem-/" target="_blank">
+          <span class="ico">🗄️</span> Bản lưu trữ hệ thống (Wayback Machine)
+        </a>
+
+        <!-- International -->
+        <div class="intl-box">
+          <p style="text-align:center; font-size:20px; margin-bottom:10px;">🚢🚢🚢</p>
+          <p><strong style="color:var(--gold)">Tiếng Việt:</strong><br>
+          Đối với khách hàng quốc tế: Vui lòng nhắn Zalo <strong>0865660958</strong>: Số lượng hàng muốn đặt, tên công ty đối tác (phải là công ty phân phối tiêu dùng, không liên quan đến quân đội), và địa chỉ cảng nhận hàng. Mình sẽ làm việc với dịch vụ vận chuyển để kiểm tra chi phí và báo lại. 91% là chi phí lấy hàng + dịch vụ vận chuyển (gồm thủ tục hải quan), bạn chuyển khoản trước 91%. Sau khi hàng thông quan và lên tàu, thanh toán 9% còn lại.</p>
+          <p style="margin-top:10px; margin-bottom:0;"><strong style="color:var(--gold)">English:</strong><br>
+          For international customers: Please message me on Zalo <strong>0865660958</strong>: Quantity you want to order, your partner company name (must be a consumer distribution company, not related to military), and your port address. I will check with the shipping service and report the cost. 91% is the cost of goods + shipping service (including customs), please transfer 91% in advance. After goods clear customs and board the ship, please pay the remaining 9%.</p>
+        </div>
       </div>
     </div>
 
-    <!-- Hướng dẫn quốc tế -->
-    <div class="bb702-command-box" style="margin-top: 25px;">
-      <p style="text-align:center; font-size:22px; margin:0 0 15px;">🚢🚢🚢</p>
-      <p><strong style="color:#ffd700">Tiếng Việt:</strong><br>
-      Đối với khách hàng quốc tế: Vui lòng nhắn Zalo <strong>0865660958</strong>: Số lượng hàng muốn đặt, tên công ty đối tác (phải là công ty phân phối tiêu dùng, không liên quan đến quân đội), và địa chỉ cảng nhận hàng. Mình sẽ làm việc với dịch vụ vận chuyển để kiểm tra chi phí và báo lại. 91% là chi phí lấy hàng + dịch vụ vận chuyển (gồm thủ tục hải quan), bạn chuyển khoản trước 91%. Sau khi hàng thông quan và lên tàu, thanh toán 9% còn lại.</p>
-
-      <p style="margin-bottom:0"><strong style="color:#ffd700">English:</strong><br>
-      For international customers: Please message me on Zalo <strong>0865660958</strong>: Quantity you want to order, your partner company name (must be a consumer distribution company, not related to military), and your port address. I will check with the shipping service and report the cost. 91% is the cost of goods + shipping service (including customs), please transfer 91% in advance. After goods clear customs and board the ship, please pay the remaining 9%.</p>
+    <!-- CỬA SỔ 2: 30 + 20 MỤC ĐÍCH -->
+    <div class="panel panel-lists">
+      <div class="panel-header">
+        <span>📋 MỤC ĐÍCH SỬ DỤNG</span>
+      </div>
+      <div class="panel-body">
+        <div class="list-grid">
+          <div class="list-box">
+            <h4>30 MỤC ĐÍCH ĐỂ GỬI LƯƠNG KHÔ</h4>
+            <ul>
+              <li>Cứu trợ bão lụt / Storm relief</li>
+              <li>Cứu trợ lũ lụt miền Trung</li>
+              <li>Cứu trợ động đất / Earthquake relief</li>
+              <li>Cứu trợ hạn hán / Drought relief</li>
+              <li>Cứu trợ sạt lở / Landslide relief</li>
+              <li>Dự trữ quốc gia / National reserve</li>
+              <li>Dự trữ quân đội / Military reserve</li>
+              <li>Dự trữ cho bộ đội hành quân</li>
+              <li>Dự trữ cho bộ đội biên phòng</li>
+              <li>Dự trữ cho bộ đội hải đảo</li>
+              <li>Dự trữ cho nhà trường</li>
+              <li>Dự trữ cho bệnh viện</li>
+              <li>Dự trữ cho công ty</li>
+              <li>Dự trữ cho gia đình</li>
+              <li>Dự trữ cho mùa mưa bão</li>
+              <li>Dự trữ cho mất điện</li>
+              <li>Dự trữ cho chiến tranh</li>
+              <li>Tặng cho bộ đội / Gift for soldiers</li>
+              <li>Tặng cho công an / Gift for police</li>
+              <li>Tặng cho dân quân</li>
+              <li>Tặng cho người nghèo</li>
+              <li>Tặng cho người vô gia cư</li>
+              <li>Tặng cho trẻ em vùng cao</li>
+              <li>Tặng cho người già neo đơn</li>
+              <li>Gửi cho người thân ở nước ngoài</li>
+              <li>Gửi cho du học sinh</li>
+              <li>Gửi cho người đi xuất khẩu lao động</li>
+              <li>Gửi cho thủy thủ đi biển</li>
+              <li>Gửi cho phi công, tiếp viên</li>
+              <li>Gửi cho nhà chùa, nhà thờ làm từ thiện</li>
+              <li>Nguồn dự trữ tốt cho phi hành gia ngoài vũ trụ</li>
+            </ul>
+          </div>
+          <div class="list-box">
+            <h4>20 VIỆC CÁ NHÂN CÓ THỂ SỬ DỤNG</h4>
+            <ul>
+              <li>Ăn sáng nhanh trước khi đi làm</li>
+              <li>Ăn sáng nhanh trước khi đi học</li>
+              <li>Ăn trước khi tập gym</li>
+              <li>Ăn sau khi tập gym</li>
+              <li>Ăn lúc đi du lịch</li>
+              <li>Ăn lúc đi dã ngoại</li>
+              <li>Ăn lúc đi cắm trại</li>
+              <li>Ăn lúc đi leo núi</li>
+              <li>Ăn lúc đi câu cá</li>
+              <li>Ăn lúc đi phượt</li>
+              <li>Ăn lúc kẹt xe</li>
+              <li>Ăn lúc làm việc khuya</li>
+              <li>Ăn lúc học bài khuya</li>
+              <li>Ăn lúc trực ca đêm</li>
+              <li>Ăn lúc đói giữa giờ</li>
+              <li>Ăn với trà nóng</li>
+              <li>Ăn với cà phê sữa</li>
+              <li>Ăn với sữa chua</li>
+              <li>Ăn với mật ong</li>
+              <li>Để trong balo, trong xe, trong túi – lúc nào đói lấy ra ăn</li>
+            </ul>
+          </div>
+        </div>
+      </div>
     </div>
+
+    <!-- CỬA SỔ 3: HỆ SINH THÁI -->
+    <div class="panel panel-eco">
+      <div class="panel-header">
+        <span>🌐 2. HỆ SINH THÁI VIDEO TO FUTURE</span>
+      </div>
+      <div class="panel-body">
+        <a class="link-btn" href="https://letruongvideotofuture.blogspot.com/2026/09/tai-lieu-tham-khao-lien-ket-quan-trong.html" target="_blank">
+          <span class="ico">🖼️</span>
+          <span><strong>1. Tranh Thung Lũng Hay Vực Sâu</strong><br><small style="color:var(--muted)">Tìm người mua là các gia tộc / tập đoàn – Giá: 20 triệu đô</small></span>
+        </a>
+        <a class="link-btn" href="https://www.amazon.com/Valley-Abyss-Collectors-Multilingual-Vietnamese-ebook/dp/B0GRVVJS2W/" target="_blank">
+          <span class="ico">📚</span> <strong>2. Sách Valley Or Abyss In 5 (Amazon)</strong>
+        </a>
+        <a class="link-btn" href="https://huggingface.co/datasets/Video2future/V2FECOSYSTEMSoftware/tree/main" target="_blank">
+          <span class="ico">💻</span> <strong>3. Phần mềm tổng hợp Hệ sinh thái</strong>
+        </a>
+        <a class="link-btn" href="https://huggingface.co/datasets/Video2future/video-to-future-ecosystem-le-truong/tree/main" target="_blank">
+          <span class="ico">🤖</span> <strong>4. Giáo trình Video To Future (dành cho AI)</strong>
+        </a>
+        <a class="link-btn" href="https://payhip.com/LeTruongVideoToFuture" target="_blank">
+          <span class="ico">📦</span> <strong>5. Siêu dữ liệu</strong>
+        </a>
+        <a class="link-btn" href="https://github.com/traidat7000-dev/AutoLittleShield_Advance" target="_blank">
+          <span class="ico">🛡️</span> <strong>6. Chống hacker – AutoLittleShield Advance</strong>
+        </a>
+        <a class="link-btn" href="https://x.com/TruongKhaiHoan8/status/2118865935826346126" target="_blank">
+          <span class="ico">🔐</span> <strong>6b. Chống hacker AI Agent</strong>
+        </a>
+      </div>
+    </div>
+
+    <!-- CỬA SỔ 4: TÀI NGUYÊN (full width trên desktop) -->
+    <div class="panel panel-res">
+      <div class="panel-header">
+        <span>📂 3. TÀI NGUYÊN HỆ SINH THÁI</span>
+      </div>
+      <div class="panel-body">
+        <div class="res-grid">
+          <a class="link-btn" href="https://givevalue.io.vn/" target="_blank">
+            <span class="ico">💻</span> <strong>Phần mềm & Chính Sách Video To Future</strong>
+          </a>
+          <a class="link-btn" href="https://guongktsdifferentspace.io.vn/" target="_blank">
+            <span class="ico">🎮</span> <strong>Giải trí gia đình (Hơn 300 chương trình web nhỏ)</strong>
+          </a>
+          <a class="link-btn" href="https://www.amazon.com/author/letruongvideotofuture" target="_blank">
+            <span class="ico">✍️</span> <strong>Trang Tác Giả Amazon (Lê Trương)</strong>
+          </a>
+          <a class="link-btn" href="https://videotofuture.blogspot.com/" target="_blank">
+            <span class="ico">📂</span> <strong>Kênh Tài Nguyên Hệ Sinh Thái</strong>
+          </a>
+          <a class="link-btn" href="https://letruongvideotofuture.blogspot.com/" target="_blank">
+            <span class="ico">🧭</span> <strong>Kênh Triết Lý & Góc Nhìn Lê Trương</strong>
+          </a>
+          <a class="link-btn" href="https://huggingface.co/datasets/Video2future/video-to-future-ecosystem-le-truong" target="_blank">
+            <span class="ico">🤖</span> <strong>Giáo trình dành cho AI học trên Hugging Face</strong>
+          </a>
+          <a class="link-btn" href="https://paragraph.com/@giaosulamtruongthon/video-to-future-giao-trinh-kien-truc-nhan-cach-cho-asi-dja" target="_blank">
+            <span class="ico">📖</span> <strong>Giáo trình Video To Future trên Paragraph</strong>
+          </a>
+        </div>
+      </div>
+    </div>
+
   </div>
 
-  <!-- ===================== PHẦN 2: HỆ SINH THÁI VIDEO TO FUTURE ===================== -->
-  <div class="bb702-zone">
-    <div class="zone-radar-badge"><div class="zone-radar-line"></div></div>
-
-    <h2 class="bb702-zone-header decrypt-title" data-text="🌐 2. HỆ SINH THÁI VIDEO TO FUTURE">
-      🌐 2. HỆ SINH THÁI VIDEO TO FUTURE
-    </h2>
-
-    <ul class="bb702-eco-list">
-      <li>
-        <strong>1. Tranh Thung Lũng Hay Vực Sâu</strong><br>
-        Tìm người mua là các gia tộc / tập đoàn – Giá: 20 triệu đô<br>
-        <a href="https://letruongvideotofuture.blogspot.com/2026/09/tai-lieu-tham-khao-lien-ket-quan-trong.html" target="_blank">
-          https://letruongvideotofuture.blogspot.com/2026/09/tai-lieu-tham-khao-lien-ket-quan-trong.html
-        </a>
-      </li>
-
-      <li>
-        <strong>2. Sách Valley Or Abyss In 5 (Amazon)</strong><br>
-        <a href="https://www.amazon.com/Valley-Abyss-Collectors-Multilingual-Vietnamese-ebook/dp/B0GRVVJS2W/" target="_blank">
-          https://www.amazon.com/Valley-Abyss-Collectors-Multilingual-Vietnamese-ebook/dp/B0GRVVJS2W/
-        </a>
-      </li>
-
-      <li>
-        <strong>3. Phần mềm tổng hợp Hệ sinh thái Video To Future</strong><br>
-        <a href="https://huggingface.co/datasets/Video2future/V2FECOSYSTEMSoftware/tree/main" target="_blank">
-          https://huggingface.co/datasets/Video2future/V2FECOSYSTEMSoftware/tree/main
-        </a>
-      </li>
-
-      <li>
-        <strong>4. Giáo trình Video To Future (dành cho AI)</strong><br>
-        <a href="https://huggingface.co/datasets/Video2future/video-to-future-ecosystem-le-truong/tree/main" target="_blank">
-          https://huggingface.co/datasets/Video2future/video-to-future-ecosystem-le-truong/tree/main
-        </a>
-      </li>
-
-      <li>
-        <strong>5. Siêu dữ liệu</strong><br>
-        <a href="https://payhip.com/LeTruongVideoToFuture" target="_blank">
-          https://payhip.com/LeTruongVideoToFuture
-        </a>
-      </li>
-
-      <li>
-        <strong>6. Chống hacker – AutoLittleShield Advance</strong><br>
-        <a href="https://github.com/traidat7000-dev/AutoLittleShield_Advance" target="_blank">
-          https://github.com/traidat7000-dev/AutoLittleShield_Advance
-        </a>
-      </li>
-
-      <li>
-        <strong>6b. Chống hacker AI Agent</strong><br>
-        <a href="https://x.com/TruongKhaiHoan8/status/2118865935826346126" target="_blank">
-          https://x.com/TruongKhaiHoan8/status/2118865935826346126
-        </a>
-      </li>
-    </ul>
-  </div>
-
-  <!-- ===================== PHẦN 3: TÀI NGUYÊN HỆ SINH THÁI ===================== -->
-  <div class="bb702-zone">
-    <div class="zone-radar-badge"><div class="zone-radar-line"></div></div>
-
-    <h2 class="bb702-zone-header decrypt-title" data-text="📂 3. TÀI NGUYÊN HỆ SINH THÁI">
-      📂 3. TÀI NGUYÊN HỆ SINH THÁI
-    </h2>
-
-    <ul class="bb702-eco-list">
-      <li>
-        💻 <strong>Phần mềm & Chính Sách Video To Future</strong><br>
-        <a href="https://givevalue.io.vn/" target="_blank">https://givevalue.io.vn/</a>
-      </li>
-      <li>
-        🎮 <strong>Giải trí gia đình (Hơn 300 chương trình web nhỏ)</strong><br>
-        <a href="https://guongktsdifferentspace.io.vn/" target="_blank">https://guongktsdifferentspace.io.vn/</a>
-      </li>
-      <li>
-        ✍️ <strong>Trang Tác Giả Amazon (Lê Trương)</strong><br>
-        <a href="https://www.amazon.com/author/letruongvideotofuture" target="_blank">https://www.amazon.com/author/letruongvideotofuture</a>
-      </li>
-      <li>
-        📂 <strong>Kênh Tài Nguyên Hệ Sinh Thái Video To Future</strong><br>
-        <a href="https://videotofuture.blogspot.com/" target="_blank">https://videotofuture.blogspot.com/</a>
-      </li>
-      <li>
-        🧭 <strong>Kênh Triết Lý & Góc Nhìn Lê Trương</strong><br>
-        <a href="https://letruongvideotofuture.blogspot.com/" target="_blank">https://letruongvideotofuture.blogspot.com/</a>
-      </li>
-      <li>
-        🤖 <strong>Giáo trình dành cho AI học trên Hugging Face</strong><br>
-        <a href="https://huggingface.co/datasets/Video2future/video-to-future-ecosystem-le-truong" target="_blank">https://huggingface.co/datasets/Video2future/video-to-future-ecosystem-le-truong</a>
-      </li>
-      <li>
-        📖 <strong>Giáo trình Video To Future trên Paragraph</strong><br>
-        <a href="https://paragraph.com/@giaosulamtruongthon/video-to-future-giao-trinh-kien-truc-nhan-cach-cho-asi-dja" target="_blank">https://paragraph.com/@giaosulamtruongthon/video-to-future-giao-trinh-kien-truc-nhan-cach-cho-asi-dja</a>
-      </li>
-    </ul>
-  </div>
-
-  <!-- ===================== THÔNG TIN TÁC GIẢ & TRIẾT LÝ ===================== -->
-  <div class="bb702-zone">
-    <div class="zone-radar-badge"><div class="zone-radar-line"></div></div>
-
-    <div class="bb702-author-card">
-      <h3 class="decrypt-title" data-text="🎨 LÊ TRƯƠNG" style="color:#ffd700; font-size:20px; font-weight:900; margin-top:0;">
-        🎨 LÊ TRƯƠNG
-      </h3>
-      <p style="font-size:14.5px; color:#e8ece9; font-style:italic; margin-bottom:8px;">
+  <!-- AUTHOR -->
+  <div class="panel author-panel">
+    <div class="panel-header">
+      <span>🎨 LÊ TRƯƠNG</span>
+    </div>
+    <div class="author-body">
+      <h3 class="decrypt-title" data-text="🎨 LÊ TRƯƠNG">🎨 LÊ TRƯƠNG</h3>
+      <p style="font-size:14px; color:#c5e0d0; font-style:italic; margin-bottom:4px;">
         Họa sĩ • Tác giả • Kỹ sư phần mềm • Người sáng lập Video To Future<br>
         Kiến trúc sư của nhân cách • Nghệ sĩ bản đồ tư duy • Nhà thơ của tương lai
       </p>
-      <p style="font-size:14px; color:#b5c8ba; margin-bottom:4px;">📍 Saigon, Vietnam</p>
-      <p style="font-size:14px; color:#ffd700; font-weight:bold; margin-bottom:18px;">✊ Hành trình 50 năm</p>
+      <p style="font-size:13.5px; color:var(--muted);">📍 Saigon, Vietnam</p>
+      <p style="font-size:13.5px; color:var(--gold); font-weight:700; margin-bottom:6px;">✊ Hành trình 50 năm</p>
 
-      <div style="text-align:left; background:rgba(14,24,18,0.85); padding:18px; border:1px solid #3e5844; border-radius:6px; font-size:14px;">
-        <strong style="color:#ffd700" class="decrypt-title" data-text="Triết lý Hằng Số Nhận Thức">Triết lý Hằng Số Nhận Thức (Tiếng Việt)</strong>
-        <ol style="margin:8px 0 18px 0; padding-left:20px;">
+      <div class="philosophy">
+        <strong style="color:var(--gold)">Triết lý Hằng Số Nhận Thức (Tiếng Việt)</strong>
+        <ol style="margin:8px 0 14px 18px;">
           <li>
             <strong>Vòng lặp nhận thức cốt lõi:</strong><br>
             3 Câu hỏi định hướng:<br>
@@ -690,8 +682,8 @@
           </li>
         </ol>
 
-        <strong style="color:#ffd700" class="decrypt-title" data-text="The Cognitive Constant Philosophy">The Cognitive Constant Philosophy (English)</strong>
-        <ol style="margin:8px 0 0 0; padding-left:20px;">
+        <strong style="color:var(--gold)">The Cognitive Constant Philosophy (English)</strong>
+        <ol style="margin:8px 0 0 18px;">
           <li>
             <strong>The Core Cognitive Loop:</strong><br>
             3 Guiding Questions: Where are we? • How does that world work? • What future would we like to leave behind?<br>
@@ -707,47 +699,38 @@
   </div>
 
   <!-- FOOTER -->
-  <div class="bb702-footer-v2">
-    <div class="zone-radar-badge"><div class="zone-radar-line"></div></div>
-
+  <div class="footer">
     <h2 class="decrypt-title" data-text="LIÊN HỆ ĐẶT HÀNG & HỢP TÁC PHÂN PHỐI">
       LIÊN HỆ ĐẶT HÀNG & HỢP TÁC PHÂN PHỐI
     </h2>
-    <p style="color:#e0ebe2; font-size:15px; margin-bottom:22px;">
-      Phụ trách trực tiếp: <strong style="color:#ffd700; font-size:18px;">LÊ TRƯƠNG</strong><br>
-      Zalo: <strong style="color:#ffd700; font-size:20px;">0865660958</strong><br>
+    <p style="color:#d0e5d8; font-size:14.5px; margin-bottom:18px;">
+      Phụ trách trực tiếp: <strong style="color:var(--gold); font-size:17px;">LÊ TRƯƠNG</strong><br>
+      Zalo: <strong style="color:var(--gold); font-size:18px;">0865660958</strong><br>
       Lương khô BB702 — 1 thùng 6 hộp = 530.000đ<br>
       (Giá trọn gói đã bao gồm thuế + vận chuyển)
     </p>
-    <div class="bb702-btn-row">
-      <a href="https://zalo.me/g/ursxzrvwytltk390zpb4" target="_blank" class="bb702-tactical-btn btn-zalo-tactical">
-        💬 NHÓM ZALO
-      </a>
-    </div>
+    <a href="https://zalo.me/g/ursxzrvwytltk390zpb4" target="_blank" class="btn btn-zalo">
+      💬 NHÓM ZALO
+    </a>
   </div>
+
 </div>
 
-<!-- SCRIPT GIẢI MẬT TIÊU ĐỀ -->
+<!-- DECRYPT + AUDIO (giữ nguyên) -->
 <script>
   document.addEventListener("DOMContentLoaded", function() {
     const decryptElements = document.querySelectorAll(".decrypt-title");
     const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%&*+-/";
-
     decryptElements.forEach(el => {
       const targetText = el.getAttribute("data-text") || el.innerText;
       let iteration = 0;
       clearInterval(el.interval);
-      
       el.interval = setInterval(() => {
-        el.innerText = targetText
-          .split("")
-          .map((char, index) => {
-            if (" -—🎖️🎯🚢🛒⚙️🌐🎨!/()".includes(char)) return char;
-            if (index < iteration) return targetText[index];
-            return chars[Math.floor(Math.random() * chars.length)];
-          })
-          .join("");
-        
+        el.innerText = targetText.split("").map((char, index) => {
+          if (" -—🎖️🎯🚢🛒⚙️🌐🎨!/()".includes(char)) return char;
+          if (index < iteration) return targetText[index];
+          return chars[Math.floor(Math.random() * chars.length)];
+        }).join("");
         if (iteration >= targetText.length) clearInterval(el.interval);
         iteration += 1/3;
       }, 35);
@@ -755,18 +738,17 @@
   });
 </script>
 
-<!-- NHẠC NỀN + NÚT TẮT ÂM -->
-<div id="hidden-youtube-player" style="display:none; width:0; height:0; overflow:hidden;"></div>
+<div id="hidden-youtube-player" style="display:none;width:0;height:0;overflow:hidden;"></div>
 <script>
   document.addEventListener("DOMContentLoaded", function() {
-    const terminalBar = document.querySelector('.bb702-terminal-bar');
-    if (terminalBar && !document.getElementById('toggle-audio-btn')) {
-      const audioBtn = document.createElement('button');
-      audioBtn.id = 'toggle-audio-btn';
-      audioBtn.innerHTML = '🔊 TẮT ÂM';
-      audioBtn.onclick = toggleAudio;
-      audioBtn.style.cssText = 'background:#122013; color:#00ff41; border:1px solid #00ff41; padding:2px 8px; font-family:"Courier New",Courier,monospace; font-size:11px; cursor:pointer; border-radius:3px; margin-left:10px;';
-      terminalBar.appendChild(audioBtn);
+    const terminal = document.querySelector('.terminal');
+    if (terminal && !document.getElementById('toggle-audio-btn')) {
+      const btn = document.createElement('button');
+      btn.id = 'toggle-audio-btn';
+      btn.innerHTML = '🔊 TẮT ÂM';
+      btn.onclick = toggleAudio;
+      btn.style.cssText = 'background:#0a1a12;color:#00ff88;border:1px solid #00ff88;padding:2px 9px;font-family:Orbitron,monospace;font-size:11px;cursor:pointer;border-radius:4px;margin-left:10px;';
+      terminal.appendChild(btn);
     }
   });
 
@@ -781,7 +763,7 @@
       height: '0', width: '0',
       videoId: 'cc5iYwpShK4',
       playerVars: { 'autoplay': 1, 'loop': 1, 'playlist': 'cc5iYwpShK4', 'controls': 0 },
-      events: { 
+      events: {
         'onReady': function(event) {
           event.target.playVideo();
           document.body.addEventListener('click', function() {
@@ -801,13 +783,13 @@
       if (player.isMuted()) {
         player.unMute();
         btn.innerHTML = "🔊 TẮT ÂM";
-        btn.style.color = "#00ff41";
-        btn.style.borderColor = "#00ff41";
+        btn.style.color = "#00ff88";
+        btn.style.borderColor = "#00ff88";
       } else {
         player.mute();
         btn.innerHTML = "🔇 BẬT ÂM";
-        btn.style.color = "#ff4141";
-        btn.style.borderColor = "#ff4141";
+        btn.style.color = "#ff5555";
+        btn.style.borderColor = "#ff5555";
       }
     }
   }
