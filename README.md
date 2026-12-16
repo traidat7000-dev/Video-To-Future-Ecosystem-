@@ -20,6 +20,7 @@
 
 If you are abroad, you can ask your family in Vietnam to order on Truong's Zalo, your family will send it to you as a personal gift, this is the easiest way!
 
+SHOPEE: https://s.shopee.vn/AKcy31z1oV
 
 Video BB702: https://lnkd.in/p/gP6DW_8y
 
