@@ -145,6 +145,7 @@ For international customers: Please message me on Zalo: Quantity you want to ord
 * 🤖 **Giáo trình dành cho AI học trên Hugging Face:** [Hugging Face - Video To Future Ecosystem](https://huggingface.co/datasets/Video2future/video-to-future-ecosystem-le-truong)
 * 📖 **Giáo trình Video To Future trên Paragraph:** [Paragraph - Giáo trình kiến trúc nhân cách cho AI](https://paragraph.com/@[STRIPPED 78 bytes])
 * Siêu dữ liệu: [Payhip](https://payhip.com/LeTruongVideoToFuture)
+* **V2FChatPrivate:** https://luongkhobb702.blogspot.com/p/v2f-chat-private.html
 
 ---
 
