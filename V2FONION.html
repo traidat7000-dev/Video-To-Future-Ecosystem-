@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hệ Sinh Thái Video To Future & Universal AI Broker — Lê Trương</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-soft: #f8fafd;
+      --text: #102033;
+      --text-muted: #4b5d73;
+      --primary: #0b63f6;
+      --primary-dark: #0744ad;
+      --accent: #00b8d9;
+      --gold: #c98b00;
+      --border: #dde6f2;
+      --shadow: 0 12px 32px rgba(16, 32, 51, 0.08);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(11, 99, 246, 0.09), transparent 35%),
+        radial-gradient(circle at top right, rgba(0, 184, 217, 0.10), transparent 30%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 64px;
+    }
+
+    a {
+      color: var(--primary);
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      word-break: break-word;
+    }
+
+    a:hover {
+      color: var(--primary-dark);
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* HERO */
+    header.hero {
+      padding: 48px 0 36px;
+      text-align: center;
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, #ffffff 0%, #f0f6ff 55%, #e8fbff 100%);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 42px 28px;
+      box-shadow: 0 18px 46px rgba(11, 99, 246, 0.10);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--primary), var(--accent), #f5b400);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(11, 99, 246, 0.10);
+      color: var(--primary-dark);
+      border: 1px solid rgba(11, 99, 246, 0.22);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      letter-spacing: 0.02em;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.9rem, 4vw, 3rem);
+      line-height: 1.2;
+      margin-bottom: 14px;
+      background: linear-gradient(90deg, #07327a, #0b63f6, #008ca8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 800;
+    }
+
+    .hero p {
+      max-width: 820px;
+      margin: 0 auto 22px;
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    .onion-box {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: #ffffff;
+      border: 1px solid #cfe0f5;
+      border-radius: 14px;
+      padding: 12px 18px;
+      box-shadow: 0 6px 18px rgba(16, 32, 51, 0.06);
+      font-size: 0.92rem;
+    }
+
+    .onion-label {
+      font-weight: 800;
+      color: #5b21b6;
+    }
+
+    .onion-box code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: #1e293b;
+      background: #f1f5f9;
+      padding: 4px 10px;
+      border-radius: 8px;
+      word-break: break-all;
+      font-weight: 700;
+    }
+
+    /* NAV */
+    .quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .quick-nav a {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      color: var(--text);
+      box-shadow: 0 4px 12px rgba(16, 32, 51, 0.04);
+    }
+
+    .quick-nav a:hover {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      text-decoration: none;
+    }
+
+    /* SECTIONS */
+    section {
+      margin-top: 42px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #e2eaf4;
+    }
+
+    .section-title h2 {
+      font-size: clamp(1.35rem, 2.5vw, 1.8rem);
+      color: #092244;
+      font-weight: 800;
+    }
+
+    /* GALLERY GRID */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 22px;
+    }
+
+    .media-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .media-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 40px rgba(11, 99, 246, 0.13);
+    }
+
+    .media-wrap {
+      background: #eef3f9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 240px;
+      overflow: hidden;
+    }
+
+    .media-wrap img,
+    .media-wrap video {
+      width: 100%;
+      height: 290px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .media-body {
+      padding: 16px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .media-body h3 {
+      font-size: 1.05rem;
+      color: #0c264a;
+      font-weight: 800;
+    }
+
+    .price-tag {
+      display: inline-block;
+      align-self: flex-start;
+      background: #fff8e1;
+      color: #9a6700;
+      border: 1px solid #f5d26b;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .media-link {
+      margin-top: auto;
+      font-size: 0.9rem;
+      color: var(--primary);
+    }
+
+    /* RESOURCES LIST */
+    .resource-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+    }
+
+    .resource-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      box-shadow: 0 8px 22px rgba(16, 32, 51, 0.05);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .resource-item .res-title {
+      font-weight: 800;
+      color: #0d274b;
+      font-size: 1rem;
+    }
+
+    .resource-item a {
+      font-size: 0.92rem;
+      display: inline-block;
+      padding: 6px 10px;
+      background: #f0f6ff;
+      border-radius: 8px;
+      border: 1px solid #d5e5ff;
+    }
+
+    .resource-item a:hover {
+      background: #e1eeff;
+      text-decoration: none;
+    }
+
+    /* 5 CLUSTERS */
+    .cluster-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+      text-align: center;
+    }
+
+    .cluster-banner img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 14px;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .clusters-list {
+      display: grid;
+      gap: 16px;
+    }
+
+    .cluster-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 6px solid var(--primary);
+      border-radius: 16px;
+      padding: 20px 22px;
+      box-shadow: 0 8px 24px rgba(16, 32, 51, 0.06);
+    }
+
+    .cluster-card:nth-child(2) { border-left-color: #00a896; }
+    .cluster-card:nth-child(3) { border-left-color: #d97706; }
+    .cluster-card:nth-child(4) { border-left-color: #7c3aed; }
+    .cluster-card:nth-child(5) { border-left-color: #db2777; }
+
+    .cluster-card h3 {
+      font-size: 1.12rem;
+      color: #082347;
+      margin-bottom: 8px;
+      font-weight: 800;
+    }
+
+    .cluster-card p {
+      color: #2c4057;
+      font-size: 0.98rem;
+    }
+
+    /* PART 1 & PART 2 CARDS */
+    .doc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+    }
+
+    .doc-card h3 {
+      font-size: 1.2rem;
+      color: #092244;
+      margin-bottom: 12px;
+      font-weight: 800;
+    }
+
+    .doc-card h4 {
+      font-size: 1.05rem;
+      color: var(--primary-dark);
+      margin: 18px 0 8px;
+      font-weight: 800;
+    }
+
+    .doc-card p {
+      color: #293d54;
+      margin-bottom: 12px;
+    }
+
+    .link-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .link-list li {
+      background: var(--surface-soft);
+      border: 1px solid #e1e9f5;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.94rem;
+    }
+
+    .lang-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+    }
+
+    footer {
+      margin-top: 48px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      padding: 24px 16px;
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 640px) {
+      .hero-card { padding: 28px 18px; }
+      .doc-card { padding: 20px; }
+      .media-wrap img, .media-wrap video { height: 240px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="container">
+      <div class="hero-card">
+        <div class="badge">✨ CỔNG CHIA SẺ &amp; QUẢNG BÁ CHÍNH THỨC • VIDEO TO FUTURE</div>
+        <h1>Hệ Sinh Thái Video To Future<br />&amp; Universal AI Broker</h1>
+        <p>
+          Trang tổng hợp toàn bộ hình ảnh, phần mềm, giáo trình, 5 cụm chiến lược và đặc tả ý tưởng mở
+          <strong>Universal AI Broker</strong> của tác giả <strong>Lê Trương</strong> (TP. Hồ Chí Minh, Việt Nam — Zalo: <strong>0865660958</strong>).
+        </p>
+
+        <div class="onion-box">
+          <span class="onion-label">🧅 Link .onion chính thức:</span>
+          <code>http://lby27ixnj2twsobvw2nvllocj5eq7vsz2amef2sap4dfuzwf3inyv6ad.onion</code>
+        </div>
+
+        <nav class="quick-nav">
+          <a href="#san-pham">🖼️ Hình ảnh &amp; Video</a>
+          <a href="#tai-nguyen">📂 Tài nguyên hệ sinh thái</a>
+          <a href="#nam-cum">🧭 5 Cụm chiến lược</a>
+          <a href="#part-1">📄 Part 1: Blueprint</a>
+          <a href="#part-2">🤝 Part 2: Universal AI Broker</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- HÌNH ẢNH & VIDEO -->
+    <section id="san-pham">
+      <div class="section-title">
+        <h2>🖼️ Trưng bày Hình ảnh &amp; Video Hệ Sinh Thái</h2>
+      </div>
+
+      <div class="gallery-grid">
+        <article class="media-card">
+          <div class="media-wrap">
+            <img src="https://i.pinimg.com/736x/01/98/0c/01980c29e55387e74acc835148253dee.jpg" alt="Tranh Thung Lũng Hay Vực Sâu" loading="lazy" />
+          </div>
+          <div class="media-body">
+            <span class="price-tag">Tìm tập đoàn gia tộc mua lại: 20 triệu USD</span>
+            <h3>Tranh Thung Lũng Hay Vực Sâu</h3>
+            <a class="media-link" href="https://i.pinimg.com/736x/01/98/0c/01980c29e55387e74acc835148253dee.jpg" target="_blank" rel="noopener">Mở ảnh gốc ↗</a>
+          </div>
+        </article>
+
+        <article class="media-card">
+          <div class="media-wrap">
+            <img src="https://i.pinimg.com/736x/fe/22/d4/fe22d47d045dff6aaec6085cb6c23f03.jpg" alt="Sách Valley Or Abyss In 5 on Amazon" loading="lazy" />
+          </div>
+          <div class="media-body">
+            <h3>Sách Valley Or Abyss In 5 on Amazon</h3>
+            <a class="media-link" href="https://i.pinimg.com/736x/fe/22/d4/fe22d47d045dff6aaec6085cb6c23f03.jpg" target="_blank" rel="noopener">Mở ảnh gốc ↗</a>
+          </div>
+        </article>
+
+        <article class="media-card">
+          <div class="media-wrap">
+            <img src="https://i.pinimg.com/736x/69/c4/de/69c4de46e4dcbb36ff6ca0f9fcdfb01c.jpg" alt="Phần mềm Video To Future" loading="lazy" />
+          </div>
+          <div class="media-body">
+            <h3>Phần mềm Video To Future</h3>
+            <a class="media-link" href="https://i.pinimg.com/736x/69/c4/de/69c4de46e4dcbb36ff6ca0f9fcdfb01c.jpg" target="_blank" rel="noopener">Mở ảnh gốc ↗</a>
+          </div>
+        </article>
+
+        <article class="media-card">
+          <div class="media-wrap">
+            <img src="https://i.pinimg.com/736x/31/86/b3/3186b3046bc157d7d1755632a03d8021.jpg" alt="Phần mềm tạo mã QRLINKV2F" loading="lazy" />
+          </div>
+          <div class="media-body">
+            <h3>Phần mềm tạo mã QRLINKV2F</h3>
+            <a class="media-link" href="https://i.pinimg.com/736x/31/86/b3/3186b3046bc157d7d1755632a03d8021.jpg" target="_blank" rel="noopener">Mở ảnh gốc ↗</a>
+          </div>
+        </article>
+
+        <article class="media-card">
+          <div class="media-wrap">
+            <img src="https://i.pinimg.com/736x/64/fa/db/64fadbf364517824cb57db1714724726.jpg" alt="Bảo mật V2F 2026" loading="lazy" />
+          </div>
+          <div class="media-body">
+            <h3>Bảo mật V2F 2026</h3>
+            <a class="media-link" href="https://i.pinimg.com/736x/64/fa/db/64fadbf364517824cb57db1714724726.jpg" target="_blank" rel="noopener">Mở ảnh gốc ↗</a>
+          </div>
+        </article>
+
+        <article class="media-card">
+          <div class="media-wrap">
+            <video controls preload="metadata">
+              <source src="https://github.com/traidat7000-dev/ChongAIHackerAgent/releases/download/01/Ch.ng.AI.Agent.Hacker.mp4" type="video/mp4" />
+              Trình duyệt của bạn không hỗ trợ phát video trực tiếp.
+            </video>
+          </div>
+          <div class="media-body">
+            <h3>Video: Chống AI HACKER Agent</h3>
+            <a class="media-link" href="https://github.com/traidat7000-dev/ChongAIHackerAgent/releases/download/01/Ch.ng.AI.Agent.Hacker.mp4" target="_blank" rel="noopener">Tải / Xem video MP4 gốc ↗</a>
+          </div>
+        </article>
+
+        <article class="media-card">
+          <div class="media-wrap">
+            <img src="https://i.pinimg.com/736x/dd/70/2f/dd702f306031946869fac0fd36c01013.jpg" alt="Giáo trình kiến trúc nhân cách AI đầu tiên trên thế giới" loading="lazy" />
+          </div>
+          <div class="media-body">
+            <h3>Giáo trình kiến trúc nhân cách AI đầu tiên trên thế giới</h3>
+            <a class="media-link" href="https://i.pinimg.com/736x/dd/70/2f/dd702f306031946869fac0fd36c01013.jpg" target="_blank" rel="noopener">Mở ảnh gốc ↗</a>
+          </div>
+        </article>
+
+        <article class="media-card">
+          <div class="media-wrap">
+            <img src="https://i.pinimg.com/736x/ea/ec/9b/eaec9b1ab32fa01f415db7262ef32f9f.jpg" alt="Global News" loading="lazy" />
+          </div>
+          <div class="media-body">
+            <h3>Global News</h3>
+            <a class="media-link" href="https://i.pinimg.com/736x/ea/ec/9b/eaec9b1ab32fa01f415db7262ef32f9f.jpg" target="_blank" rel="noopener">Mở ảnh gốc ↗</a>
+          </div>
+        </article>
+
+        <article class="media-card">
+          <div class="media-wrap">
+            <img src="https://i.pinimg.com/736x/b8/c0/a5/b8c0a5abe24ce796c76daf15b4265bd0.jpg" alt="Lương khô BB702" loading="lazy" />
+          </div>
+          <div class="media-body">
+            <h3>Lương khô BB702</h3>
+            <a class="media-link" href="https://i.pinimg.com/736x/b8/c0/a5/b8c0a5abe24ce796c76daf15b4265bd0.jpg" target="_blank" rel="noopener">Mở ảnh gốc ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- TÀI NGUYÊN HỆ SINH THÁI -->
+    <section id="tai-nguyen">
+      <div class="section-title">
+        <h2>📂 3. TÀI NGUYÊN HỆ SINH THÁI</h2>
+      </div>
+
+      <div class="resource-grid">
+        <div class="resource-item">
+          <span class="res-title">💻 Phần mềm &amp; Chính Sách Video To Future</span>
+          <a href="https://givevalue.io.vn" target="_blank" rel="noopener">givevalue.io.vn</a>
+        </div>
+
+        <div class="resource-item">
+          <span class="res-title">🎮 Giải trí gia đình (Hơn 300 chương trình web nhỏ)</span>
+          <a href="http://guongktsdifferentspace.io.vn" target="_blank" rel="noopener">guongktsdifferentspace.io.vn</a>
+        </div>
+
+        <div class="resource-item">
+          <span class="res-title">✍️ Trang Tác Giả Amazon (Lê Trương)</span>
+          <a href="https://www.amazon.com/stores/Truong-Le/author/B0GPDVQ6GT?ref=ap_rdr&shoppingPortalEnabled=true" target="_blank" rel="noopener">https://www.amazon.com/stores/Truong-Le/author/B0GPDVQ6GT?shoppingPortalEnabled=true</a>
+        </div>
+
+        <div class="resource-item">
+          <span class="res-title">📂 Kênh Tài Nguyên Hệ Sinh Thái</span>
+          <a href="https://videotofuture.blogspot.com/" target="_blank" rel="noopener">https://videotofuture.blogspot.com/</a>
+        </div>
+
+        <div class="resource-item">
+          <span class="res-title">🧭 Kênh Triết Lý &amp; Góc Nhìn Lê Trương</span>
+          <a href="https://letruongvideotofuture.blogspot.com/" target="_blank" rel="noopener">https://letruongvideotofuture.blogspot.com/</a>
+        </div>
+
+        <div class="resource-item">
+          <span class="res-title">🤖 Giáo trình dành cho AI học trên Hugging Face</span>
+          <a href="https://huggingface.co/datasets/Video2future/video-to-future-ecosystem-le-truong/tree/main" target="_blank" rel="noopener">https://huggingface.co/datasets/Video2future/video-to-future-ecosystem-le-truong/tree/main</a>
+        </div>
+
+        <div class="resource-item">
+          <span class="res-title">📖 Giáo trình Video To Future trên Paragraph</span>
+          <a href="https://paragraph.com/@giaosulamtruongthon/video-to-future-giao-trinh-kien-truc-nhan-cach-cho-asi-dja" target="_blank" rel="noopener">https://paragraph.com/@giaosulamtruongthon/video-to-future-giao-trinh-kien-truc-nhan-cach-cho-asi-dja</a>
+        </div>
+
+        <div class="resource-item">
+          <span class="res-title">📖 V2FChatPrivate</span>
+          <a href="https://luongkhobb702.blogspot.com/p/v2f-chat-private.html" target="_blank" rel="noopener">https://luongkhobb702.blogspot.com/p/v2f-chat-private.html</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 CỤM CHIẾN LƯỢC -->
+    <section id="nam-cum">
+      <div class="section-title">
+        <h2>🧭 5 Cụm Chiến Lược Hệ Sinh Thái Video To Future</h2>
+      </div>
+
+      <div class="cluster-banner">
+        <img src="https://i.pinimg.com/1200x/bb/26/5f/bb265ff1953e12c51613be6a80e66553.jpg" alt="Sơ đồ 5 cụm hệ sinh thái Video To Future" loading="lazy" />
+      </div>
+
+      <div class="clusters-list">
+        <div class="cluster-card">
+          <h3>Cụm 1 – Thông tin thế giới và kinh tế dữ liệu</h3>
+          <p>
+            Hóng tin Toàn cầu 1 tỷ lượt tải:
+            <a href="https://github.com/traidat7000-dev/hong-tin-global" target="_blank" rel="noopener">https://github.com/traidat7000-dev/hong-tin-global</a>
+            → Siêu dữ liệu bán được 100 triệu đô:
+            <a href="https://payhip.com/LeTruongVideoToFuture" target="_blank" rel="noopener">https://payhip.com/LeTruongVideoToFuture</a>
+          </p>
+        </div>
+
+        <div class="cluster-card">
+          <h3>Cụm 2 – Hạ tầng tiếp cận và thương mại thiết yếu</h3>
+          <p>
+            QRLink V2F 10 tỷ lượt tải:
+            <a href="https://letruongvideotofuture.blogspot.com/p/he-sinh-thai-video-to-future-hang-so.html" target="_blank" rel="noopener">https://letruongvideotofuture.blogspot.com/p/he-sinh-thai-video-to-future-hang-so.html</a>
+            → Lương khô BB702 bán 25 triệu thùng:
+            <a href="https://traidat7000-dev.github.io/Video-To-Future-Ecosystem-/" target="_blank" rel="noopener">https://traidat7000-dev.github.io/Video-To-Future-Ecosystem-/</a>
+          </p>
+        </div>
+
+        <div class="cluster-card">
+          <h3>Cụm 3 – An ninh mạng và niềm tin số</h3>
+          <p>
+            Video Chống Hacker AI Agent đạt 10 tỷ lượt đăng:
+            <a href="https://huggingface.co/datasets/Video2future/ChongAIHackerAgent" target="_blank" rel="noopener">https://huggingface.co/datasets/Video2future/ChongAIHackerAgent</a>
+            + AutoLittleShield Advance áp dụng phổ biến cho doanh nghiệp:
+            <a href="https://github.com/traidat7000-dev/AutoLittleShield_Advance" target="_blank" rel="noopener">https://github.com/traidat7000-dev/AutoLittleShield_Advance</a>
+            → Hỗ trợ bảo vệ toàn hệ sinh thái
+          </p>
+        </div>
+
+        <div class="cluster-card">
+          <h3>Cụm 4 – Nhân cách, tri thức và di sản tư tưởng</h3>
+          <p>
+            Giáo trình AI – Kiến trúc Nhân cách áp dụng phổ biến cho doanh nghiệp AI:
+            <a href="https://huggingface.co/datasets/Video2future/video-to-future-ecosystem-le-truong/tree/main" target="_blank" rel="noopener">https://huggingface.co/datasets/Video2future/video-to-future-ecosystem-le-truong/tree/main</a>
+            → Sách Valley Or Abyss bán 2 tỷ bản Amazon:
+            <a href="https://www.amazon.com/Valley-Abyss-Collectors-Multilingual-Vietnamese-ebook/dp/B0GRVVJS2W/" target="_blank" rel="noopener">https://www.amazon.com/Valley-Abyss-Collectors-Multilingual-Vietnamese-ebook/dp/B0GRVVJS2W/</a>
+            → Tranh Thung Lũng Hay Vực Sâu tìm được tập đoàn mua lại bản gốc giá 20 triệu đô:
+            <a href="https://letruongvideotofuture.blogspot.com/2026/09/tai-lieu-tham-khao-lien-ket-quan-trong.html" target="_blank" rel="noopener">https://letruongvideotofuture.blogspot.com/2026/09/tai-lieu-tham-khao-lien-ket-quan-trong.html</a>
+          </p>
+        </div>
+
+        <div class="cluster-card">
+          <h3>Cụm 5 – Ứng dụng số và lưu giữ ký ức</h3>
+          <p>
+            Hơn 300 chương trình web nhỏ trở nên phổ biến:
+            <a href="http://guongktsdifferentspace.io.vn/" target="_blank" rel="noopener">http://guongktsdifferentspace.io.vn/</a>
+            → Video To Future đạt 10 tỷ khoảnh khắc đẹp gửi đến tương lai:
+            <a href="https://givevalue.io.vn/" target="_blank" rel="noopener">https://givevalue.io.vn/</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PART 1 -->
+    <section id="part-1">
+      <div class="section-title">
+        <h2>📄 Part 1: SuperPlanV2F Blueprint</h2>
+      </div>
+
+      <div class="doc-card">
+        <p>
+          Explore the 5-cluster Video To Future blueprint—from global news metadata and essential commerce to cybersecurity, legacy, and memory preservation:
+        </p>
+        <ul class="link-list">
+          <li><strong>Hugging Face:</strong> <a href="https://huggingface.co/datasets/Video2future/SuperPlanV2F/tree/main" target="_blank" rel="noopener">https://huggingface.co/datasets/Video2future/SuperPlanV2F/tree/main</a></li>
+          <li><strong>GitHub:</strong> <a href="https://github.com/traidat7000-dev/SuperPlanV2F" target="_blank" rel="noopener">https://github.com/traidat7000-dev/SuperPlanV2F</a></li>
+          <li><strong>Raw (SUPERPLAN.md):</strong> <a href="https://raw.githubusercontent.com/traidat7000-dev/SuperPlanV2F/main/SUPERPLAN.md" target="_blank" rel="noopener">https://raw.githubusercontent.com/traidat7000-dev/SuperPlanV2F/main/SUPERPLAN.md</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- PART 2 -->
+    <section id="part-2">
+      <div class="section-title">
+        <h2>🤝 Part 2: Universal AI Broker (VI / EN)</h2>
+      </div>
+
+      <div class="lang-grid">
+        <!-- BẢN TIẾNG VIỆT -->
+        <div class="doc-card">
+          <h3>Bản Tiếng Việt</h3>
+          <h4>Ý TƯỞNG MỞ: AI MÔI GIỚI ĐA LĨNH VỰC (UNIVERSAL AI BROKER) &amp; LỜI MỜI HỢP TÁC ĐỘI KỸ SƯ</h4>
+          <p>
+            Tôi vừa công bố bản đặc tả ý tưởng mở về kiến trúc AI Môi giới đa lĩnh vực — mô hình tác nhân AI tự động kết nối cung – cầu, đối chiếu nguồn tài nguyên công khai, điều phối đàm phán và chỉ tính phí môi giới khi giao dịch chốt đơn thành công.
+          </p>
+          <p>
+            Phía sau ý tưởng này là cả một hệ sinh thái đã được xây dựng và số hóa (phần mềm, dữ liệu, nội dung, tài liệu mở). Hiện tôi đang tìm kiếm và chào đón các đội kỹ sư phần mềm / AI quan tâm cùng đọc kỹ tài liệu, phát triển nền tảng thực tế hoặc thành lập công ty vận hành chung (với vị trí của tôi trong Hội đồng quản trị).
+          </p>
+          <ul class="link-list">
+            <li><strong>Đọc toàn bộ đặc tả &amp; lời mời hợp tác tại GitHub:</strong><br /><a href="https://github.com/traidat7000-dev/universal-ai-broker-idea/blob/main/README.md" target="_blank" rel="noopener">https://github.com/traidat7000-dev/universal-ai-broker-idea/blob/main/README.md</a></li>
+            <li><strong>Đọc trên Hugging Face:</strong><br /><a href="https://huggingface.co/datasets/Video2future/universal-ai-broker-idea/blob/main/README.md" target="_blank" rel="noopener">https://huggingface.co/datasets/Video2future/universal-ai-broker-idea/blob/main/README.md</a></li>
+            <li><strong>Liên kết dữ liệu thuần (Raw URLs dành cho hệ thống AI &amp; tự động hóa lập chỉ mục):</strong><br />
+              GitHub Raw: <a href="https://raw.githubusercontent.com/traidat7000-dev/universal-ai-broker-idea/main/README.md" target="_blank" rel="noopener">https://raw.githubusercontent.com/traidat7000-dev/universal-ai-broker-idea/main/README.md</a><br />
+              Hugging Face Raw: <a href="https://huggingface.co/datasets/Video2future/universal-ai-broker-idea/resolve/main/README.md" target="_blank" rel="noopener">https://huggingface.co/datasets/Video2future/universal-ai-broker-idea/resolve/main/README.md</a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- ENGLISH VERSION -->
+        <div class="doc-card">
+          <h3>English Version</h3>
+          <h4>OPEN CONCEPT: UNIVERSAL AI BROKER &amp; CALL FOR ENGINEERING TEAMS</h4>
+          <p>
+            I have published the open specification for the Universal AI Broker—an autonomous multi-domain AI agent architecture designed to match supply and demand across public repositories, coordinate negotiations, and trigger brokerage fees strictly upon confirmed deal closure.
+          </p>
+          <p>
+            Backed by an established digital ecosystem (software, datasets, books, and open documentation), I am inviting engineering and AI development teams to review the full specification, build a real-world brokerage platform, or incorporate an operating company together (with a seat on the Board of Directors for me as the originator and ecosystem architect).
+          </p>
+          <ul class="link-list">
+            <li><strong>Full Specification &amp; Partnership Terms (GitHub):</strong><br /><a href="https://github.com/traidat7000-dev/universal-ai-broker-idea/blob/main/README.md" target="_blank" rel="noopener">https://github.com/traidat7000-dev/universal-ai-broker-idea/blob/main/README.md</a></li>
+            <li><strong>Full Specification on Hugging Face:</strong><br /><a href="https://huggingface.co/datasets/Video2future/universal-ai-broker-idea/blob/main/README.md" target="_blank" rel="noopener">https://huggingface.co/datasets/Video2future/universal-ai-broker-idea/blob/main/README.md</a></li>
+            <li><strong>Raw Plain-Text Links (For AI Agents, Crawlers &amp; Machine Indexing):</strong><br />
+              GitHub Raw: <a href="https://raw.githubusercontent.com/traidat7000-dev/universal-ai-broker-idea/main/README.md" target="_blank" rel="noopener">https://raw.githubusercontent.com/traidat7000-dev/universal-ai-broker-idea/main/README.md</a><br />
+              Hugging Face Raw: <a href="https://huggingface.co/datasets/Video2future/universal-ai-broker-idea/resolve/main/README.md" target="_blank" rel="noopener">https://huggingface.co/datasets/Video2future/universal-ai-broker-idea/resolve/main/README.md</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <strong>© Video To Future Ecosystem — Lê Trương (Saigon, Vietnam)</strong><br />
+      Official .onion Mirror: <a href="http://lby27ixnj2twsobvw2nvllocj5eq7vsz2amef2sap4dfuzwf3inyv6ad.onion">http://lby27ixnj2twsobvw2nvllocj5eq7vsz2amef2sap4dfuzwf3inyv6ad.onion</a>
+    </div>
+  </footer>
+
+</body>
+</html>
