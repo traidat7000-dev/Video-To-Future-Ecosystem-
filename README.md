@@ -133,6 +133,7 @@ For international customers: Please message me on Zalo: Quantity you want to ord
 * 🍏 **MacOS:** [Tải xuống cho MacOS](https://github.com/traidat7000-dev/QRLinkV2F/raw/refs/heads/main/QRLinkVideoToFuture-macOS)
 * 🪟 **Windows:** [Tải xuống cho Windows](https://github.com/traidat7000-dev/QRLinkV2F/raw/refs/heads/main/QRLinkVideoToFuture-Windows.exe)
 
+
 ---
 
 ## 🌐 3. NGUỒN HỆ SINH THÁI Video To Future
@@ -146,6 +147,7 @@ For international customers: Please message me on Zalo: Quantity you want to ord
 * 📖 **Giáo trình Video To Future trên Paragraph:** [Paragraph - Giáo trình kiến trúc nhân cách cho AI](https://paragraph.com/@[STRIPPED 78 bytes])
 * Siêu dữ liệu: [Payhip](https://payhip.com/LeTruongVideoToFuture)
 * **V2FChatPrivate:** https://luongkhobb702.blogspot.com/p/v2f-chat-private.html
+* **Mã hóa tin nhắn cá nhân trong thời đại trí tuệ nhân tạo:** https://luongkhobb702.blogspot.com/p/v2fplanetsymboltranslator-v109.html
 
 ---
 
