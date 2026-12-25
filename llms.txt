@@ -176,3 +176,5 @@ Họa sĩ, Tác giả, Kỹ sư phần mềm, Người sáng lập Video To Futu
 
 ## LIÊN HỆ ĐẶT HÀNG & HỢP TÁC PHÂN PHỐI
 Phụ trách trực tiếp: **LÊ TRƯƠNG (+84 865 660 958) Lương khô BB702 - 1 thùng 6 hộp = 530.000đ, giá trọn gói đã bao gồm thuế và vận chuyển qua bưu điện/ ship tận nơi.**
+
+- RSS Feed: https://raw.githubusercontent.com/traidat7000-dev/Video-To-Future-Ecosystem-/main/feed.xml
