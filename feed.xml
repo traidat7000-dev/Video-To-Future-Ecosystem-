@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Lê Trương — Video To Future</title>
+    <link>https://github.com/traidat7000-dev/Video-To-Future-Ecosystem-</link>
+    <description>Cập nhật tài liệu, dataset và ghi chú hệ sinh thái Video To Future.</description>
+    <language>vi</language>
+    <item>
+      <title>Hệ Sinh Thái Video To Future &amp; Universal AI Broker — Lê Trương</title>
+      <link>https://huggingface.co/datasets/Video2future/video-to-future-ecosystem-le-truong</link>
+      <guid isPermaLink="false">v2f-ecosystem-2026-12-20</guid>
+      <pubDate>Sun, 20 Dec 2026 00:00:00 +0700</pubDate>
+      <description>Bản tài liệu PDF Hệ Sinh Thái Video To Future &amp; Universal AI Broker.</description>
+    </item>
+    <item>
+      <title>V2FONION.html &amp; index.html — Giao diện hệ sinh thái</title>
+      <link>https://github.com/traidat7000-dev/Video-To-Future-Ecosystem-</link>
+      <guid isPermaLink="false">v2f-ui-2026-12-20</guid>
+      <pubDate>Sun, 20 Dec 2026 00:00:00 +0700</pubDate>
+      <description>Cập nhật giao diện V2FONION.html và index.html.</description>
+    </item>
+  </channel>
+</rss>
