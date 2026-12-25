@@ -233,3 +233,5 @@ For international customers: Please message me on Zalo: Quantity you want to ord
 2. Grounding Pillars: Law, Human Ethics, Law of Karma, and Proverbs (folk wisdom). Essence: Consciousness is not a static state, but a continuous, self-questioning process of cognition and transformation.
 
 </div>
+
+- RSS Feed: https://raw.githubusercontent.com/traidat7000-dev/Video-To-Future-Ecosystem-/main/feed.xml
